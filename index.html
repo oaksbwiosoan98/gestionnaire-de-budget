@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Budget Expressive</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -34,12 +34,16 @@
       --md-error-container: #ffdad6;
       --md-on-error-container: #410002;
 
-      --md-outline: rgba(73, 69, 79, 0.22);
+      --md-outline: rgba(73, 69, 79, 0.2);
+      --nav-glass: rgba(247, 242, 250, 0.72);
+      --nav-border: rgba(255, 255, 255, 0.65);
+
       --radius-xl: 28px;
       --radius-lg: 22px;
       --radius-md: 16px;
       --radius-pill: 999px;
       --shadow-soft: 0 8px 28px rgba(29, 25, 43, 0.06);
+      --shadow-float: 0 14px 36px rgba(29, 25, 43, 0.16);
       --spring: cubic-bezier(0.2, 0.9, 0.25, 1.15);
     }
 
@@ -70,8 +74,11 @@
         --md-error-container: #93000a;
         --md-on-error-container: #ffdad6;
 
-        --md-outline: rgba(202, 196, 208, 0.2);
+        --md-outline: rgba(202, 196, 208, 0.18);
+        --nav-glass: rgba(27, 24, 36, 0.72);
+        --nav-border: rgba(255, 255, 255, 0.12);
         --shadow-soft: 0 10px 30px rgba(0, 0, 0, 0.28);
+        --shadow-float: 0 14px 40px rgba(0, 0, 0, 0.5);
       }
     }
 
@@ -82,88 +89,81 @@
       background: var(--md-surface);
       color: var(--md-on-surface);
       min-height: 100vh;
-      padding: 20px;
+      padding: 18px 18px 112px;
       line-height: 1.4;
     }
 
-    .app { max-width: 1220px; margin: 0 auto; display: grid; gap: 18px; }
+    .app { max-width: 1180px; margin: 0 auto; display: grid; gap: 16px; }
 
     .topbar {
       background: var(--md-surface-container-low);
       border-radius: var(--radius-xl);
-      padding: 20px 24px;
+      padding: 18px 22px;
       box-shadow: var(--shadow-soft);
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
+      gap: 12px;
     }
-
-    .brand { display: flex; align-items: center; gap: 14px; }
+    .brand { display: flex; align-items: center; gap: 12px; }
     .brand-badge {
-      width: 48px; height: 48px; border-radius: 18px;
+      width: 44px; height: 44px; border-radius: 16px;
       background: var(--md-primary-container); color: var(--md-on-primary-container);
-      display: grid; place-items: center; font-weight: 800; font-size: 20px;
-      transform: rotate(-4deg); transition: transform 0.25s var(--spring);
+      display: grid; place-items: center; font-weight: 800; font-size: 19px;
+      transform: rotate(-4deg);
     }
-    .brand-badge:hover { transform: rotate(0deg) scale(1.06); }
-    h1 { margin: 0; font-size: 24px; font-weight: 800; letter-spacing: -0.02em; }
-    .subtitle { font-size: 13px; color: var(--md-on-surface-variant); font-weight: 500; }
-    .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    h1 { margin: 0; font-size: 22px; font-weight: 800; letter-spacing: -0.02em; }
+    .subtitle { font-size: 12px; color: var(--md-on-surface-variant); font-weight: 600; }
 
+    .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
     input, select, button { font: inherit; color: var(--md-on-surface); outline: none; }
+
     .field {
       background: var(--md-surface-container); border: 1px solid transparent;
-      border-radius: var(--radius-pill); padding: 10px 16px; font-size: 14px; font-weight: 600;
+      border-radius: var(--radius-pill); padding: 9px 14px; font-size: 14px; font-weight: 600;
     }
     .field:focus { border-color: var(--md-primary); background: var(--md-surface-container-low); }
 
     .btn {
-      border: none; border-radius: var(--radius-pill); padding: 10px 18px;
-      font-size: 14px; font-weight: 700; cursor: pointer;
-      display: inline-flex; align-items: center; gap: 8px;
-      transition: transform 0.18s var(--spring);
+      border: none; border-radius: var(--radius-pill); padding: 9px 16px;
+      font-size: 13px; font-weight: 700; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      transition: transform 0.16s var(--spring);
     }
-    .btn:active { transform: scale(0.96); }
+    .btn:active { transform: scale(0.95); }
     .btn-primary { background: var(--md-primary); color: var(--md-on-primary); }
     .btn-tonal { background: var(--md-primary-container); color: var(--md-on-primary-container); }
     .btn-surface { background: var(--md-surface-container-high); color: var(--md-on-surface); }
-    .btn-danger { background: var(--md-error-container); color: var(--md-on-error-container); padding: 6px 12px; font-size: 12px; }
+    .btn-danger { background: var(--md-error-container); color: var(--md-on-error-container); padding: 6px 11px; font-size: 12px; }
+    .btn-sm { padding: 6px 11px; font-size: 12px; }
 
-    .tabs {
-      display: inline-flex; background: var(--md-surface-container);
-      padding: 6px; border-radius: var(--radius-pill); gap: 4px; width: fit-content;
-    }
-    .tab {
-      border: none; background: transparent; padding: 9px 18px;
-      border-radius: var(--radius-pill); font-weight: 700; font-size: 14px;
-      color: var(--md-on-surface-variant); cursor: pointer;
-    }
-    .tab.active { background: var(--md-primary); color: var(--md-on-primary); }
-
-    .kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+    .kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
     .kpi {
-      border-radius: var(--radius-xl); padding: 20px;
+      border-radius: var(--radius-xl); padding: 18px;
       background: var(--md-surface-container-low); box-shadow: var(--shadow-soft);
-      display: grid; gap: 6px;
+      display: grid; gap: 4px;
     }
     .kpi.income { background: var(--md-secondary-container); color: var(--md-on-secondary-container); }
     .kpi.fixed { background: var(--md-primary-container); color: var(--md-on-primary-container); }
     .kpi.spent { background: var(--md-tertiary-container); color: var(--md-on-tertiary-container); }
-    .kpi-label { font-size: 13px; font-weight: 700; opacity: 0.82; }
-    .kpi-value { font-size: 28px; font-weight: 800; letter-spacing: -0.03em; }
+    .kpi-label { font-size: 12px; font-weight: 700; opacity: 0.82; }
+    .kpi-value { font-size: 26px; font-weight: 800; letter-spacing: -0.03em; }
     .kpi-sub { font-size: 12px; font-weight: 600; opacity: 0.78; }
 
-    .grid-main { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 18px; align-items: start; }
+    .grid-main { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 16px; align-items: start; }
     .card {
       background: var(--md-surface-container-low); border-radius: var(--radius-xl);
-      padding: 22px; box-shadow: var(--shadow-soft);
+      padding: 20px; box-shadow: var(--shadow-soft);
     }
     .card-title {
-      margin: 0 0 14px; font-size: 18px; font-weight: 800;
-      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      margin: 0 0 12px; font-size: 17px; font-weight: 800;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px;
     }
+
+    .toolbar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    .toolbar .field { border-radius: var(--radius-md); padding: 8px 12px; font-size: 13px; }
+    .toolbar input[type="search"] { flex: 1; min-width: 150px; }
 
     .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
     .form-grid .full { grid-column: 1 / -1; }
@@ -171,7 +171,7 @@
 
     .pill {
       display: inline-flex; align-items: center; padding: 4px 10px;
-      border-radius: var(--radius-pill); font-size: 12px; font-weight: 700; white-space: nowrap;
+      border-radius: var(--radius-pill); font-size: 11px; font-weight: 800; white-space: nowrap;
     }
     .pill.income { background: var(--md-secondary-container); color: var(--md-on-secondary-container); }
     .pill.fixed { background: var(--md-primary-container); color: var(--md-on-primary-container); }
@@ -181,17 +181,24 @@
     .table-wrap { overflow-x: auto; }
     table { width: 100%; border-collapse: collapse; font-size: 14px; }
     th {
-      text-align: left; padding: 10px 8px; font-size: 12px; text-transform: uppercase;
+      text-align: left; padding: 10px 8px; font-size: 11px; text-transform: uppercase;
       letter-spacing: 0.04em; color: var(--md-on-surface-variant); border-bottom: 1px solid var(--md-outline);
     }
-    td { padding: 12px 8px; border-bottom: 1px solid var(--md-outline); vertical-align: middle; }
+    td { padding: 11px 8px; border-bottom: 1px solid var(--md-outline); vertical-align: middle; }
     tr:last-child td { border-bottom: none; }
     .amount-pos { color: var(--md-secondary); font-weight: 800; }
     .amount-neg { color: var(--md-on-surface); font-weight: 800; }
 
+    .progress-list { display: grid; gap: 10px; }
+    .prog-row { display: grid; gap: 4px; }
+    .prog-head { display: flex; justify-content: space-between; font-size: 13px; font-weight: 700; }
+    .prog-track { height: 10px; border-radius: var(--radius-pill); background: var(--md-surface-container-high); overflow: hidden; }
+    .prog-fill { height: 100%; border-radius: var(--radius-pill); background: var(--md-primary); transition: width 0.25s ease; }
+    .prog-fill.warn { background: var(--md-error); }
+
     .bars {
       display: grid; grid-template-columns: repeat(12, minmax(0, 1fr));
-      gap: 8px; align-items: end; height: 190px; padding: 14px 4px 4px;
+      gap: 6px; align-items: end; height: 190px; padding: 14px 4px 4px;
     }
     .bar-col { display: grid; grid-template-rows: 1fr auto; gap: 6px; height: 100%; align-items: end; text-align: center; }
     .bar-track { height: 100%; display: flex; align-items: end; justify-content: center; gap: 3px; }
@@ -200,18 +207,69 @@
     .bar.exp { background: var(--md-primary); }
     .bar-label { font-size: 11px; font-weight: 700; color: var(--md-on-surface-variant); }
 
+    /* BARRE DE NAVIGATION BASSE PILULE BLUR */
+    .bottom-nav-wrap {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: max(16px, env(safe-area-inset-bottom));
+      display: flex;
+      justify-content: center;
+      padding: 0 14px;
+      pointer-events: none;
+      z-index: 50;
+    }
+    .bottom-nav {
+      pointer-events: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 6px;
+      border-radius: var(--radius-pill);
+      background: var(--nav-glass);
+      backdrop-filter: blur(22px) saturate(180%);
+      -webkit-backdrop-filter: blur(22px) saturate(180%);
+      border: 1px solid var(--nav-border);
+      box-shadow: var(--shadow-float);
+      max-width: 100%;
+      overflow-x: auto;
+    }
+    .nav-btn {
+      border: none;
+      background: transparent;
+      color: var(--md-on-surface-variant);
+      border-radius: var(--radius-pill);
+      padding: 10px 18px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.22s, color 0.22s, transform 0.16s var(--spring);
+    }
+    .nav-btn:active { transform: scale(0.95); }
+    .nav-btn.active {
+      background: var(--md-primary);
+      color: var(--md-on-primary);
+    }
+
     .hidden { display: none !important; }
-    .empty { text-align: center; padding: 24px; color: var(--md-on-surface-variant); font-weight: 600; }
+    .empty { text-align: center; padding: 22px; color: var(--md-on-surface-variant); font-weight: 600; }
     .toast {
-      position: fixed; bottom: 20px; right: 20px; background: var(--md-on-surface);
-      color: var(--md-surface); padding: 12px 18px; border-radius: var(--radius-pill);
+      position: fixed; top: 18px; right: 18px; background: var(--md-on-surface);
+      color: var(--md-surface); padding: 10px 16px; border-radius: var(--radius-pill);
       font-weight: 700; font-size: 13px; box-shadow: var(--shadow-soft);
-      opacity: 0; transform: translateY(10px); pointer-events: none; transition: opacity 0.2s, transform 0.2s;
+      opacity: 0; transform: translateY(-8px); pointer-events: none;
+      transition: opacity 0.2s, transform 0.2s; z-index: 60;
     }
     .toast.show { opacity: 1; transform: translateY(0); }
 
     @media (max-width: 960px) { .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } .grid-main { grid-template-columns: 1fr; } }
-    @media (max-width: 560px) { body { padding: 12px; } .kpis { grid-template-columns: 1fr; } .form-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 560px) {
+      body { padding: 12px 12px 104px; }
+      .kpis { grid-template-columns: 1fr; }
+      .form-grid { grid-template-columns: 1fr; }
+      .nav-btn { padding: 10px 13px; font-size: 12px; }
+    }
   </style>
 </head>
 <body>
@@ -221,43 +279,44 @@
         <div class="brand-badge">€</div>
         <div>
           <h1>Budget Expressive</h1>
-          <div class="subtitle">Base locale vide prete pour tes saisies</div>
+          <div class="subtitle">Suivi mensuel, annuel et charges automatiques</div>
         </div>
       </div>
 
       <div class="controls">
         <input id="monthPicker" class="field" type="month" />
         <button id="genRecurringBtn" class="btn btn-tonal">Generer le mois</button>
-        <button id="exportJsonBtn" class="btn btn-surface">Export JSON</button>
-        <button id="exportCsvBtn" class="btn btn-surface">CSV</button>
-        <label class="btn btn-surface" style="cursor:pointer;">
-          Import JSON
-          <input id="importJsonInput" type="file" accept=".json" hidden />
-        </label>
-        <button id="resetDbBtn" class="btn btn-danger">Vider tout</button>
       </div>
     </header>
 
-    <nav class="tabs" aria-label="Vues">
-      <button class="tab active" data-view="month">Mois</button>
-      <button class="tab" data-view="year">Annee & Global</button>
-      <button class="tab" data-view="rules">Charges fixes & recurrentes</button>
-    </nav>
-
     <section class="kpis" id="kpiGrid"></section>
 
+    <!-- VUE MOIS -->
     <section id="view-month" class="grid-main">
       <div class="card">
         <div class="card-title">
           <span>Operations du mois</span>
-          <select id="filterKind" class="field" style="padding:6px 12px;font-size:13px;">
-            <option value="all">Tout afficher</option>
+          <span class="subtitle" id="txCountLabel">0 ligne</span>
+        </div>
+
+        <div class="toolbar">
+          <input id="searchInput" class="field" type="search" placeholder="Rechercher..." />
+          <select id="filterKind" class="field">
+            <option value="all">Tous types</option>
             <option value="income">Revenus</option>
             <option value="fixed">Fixes</option>
             <option value="recurring">Recurrentes</option>
             <option value="variable">Variables</option>
           </select>
+          <select id="sortSelect" class="field">
+            <option value="date_desc">Date (recent)</option>
+            <option value="date_asc">Date (ancien)</option>
+            <option value="amount_desc">Montant (+ grand)</option>
+            <option value="amount_asc">Montant (+ petit)</option>
+            <option value="label_asc">Libelle (A-Z)</option>
+          </select>
         </div>
+
         <div class="table-wrap">
           <table>
             <thead>
@@ -268,25 +327,35 @@
         </div>
       </div>
 
-      <div class="card">
-        <h2 class="card-title">Ajouter une operation</h2>
-        <form id="txForm" class="form-grid">
-          <input id="txDate" class="field" type="date" required />
-          <select id="txKind" class="field">
-            <option value="variable">Depense variable</option>
-            <option value="fixed">Charge fixe</option>
-            <option value="recurring">Charge recurrente</option>
-            <option value="income">Revenu</option>
-          </select>
-          <input id="txLabel" class="field full" placeholder="Libelle" required />
-          <input id="txCategory" class="field" placeholder="Categorie" />
-          <input id="txAmount" class="field" type="number" step="0.01" placeholder="Montant (€)" required />
-          <button class="btn btn-primary full" type="submit" style="justify-content:center;">Ajouter</button>
-        </form>
+      <div style="display:grid;gap:16px;">
+        <div class="card">
+          <h2 class="card-title" id="txFormTitle">Ajouter une operation</h2>
+          <form id="txForm" class="form-grid">
+            <input id="txEditId" type="hidden" />
+            <input id="txDate" class="field" type="date" required />
+            <select id="txKind" class="field">
+              <option value="variable">Depense variable</option>
+              <option value="fixed">Charge fixe</option>
+              <option value="recurring">Charge recurrente</option>
+              <option value="income">Revenu</option>
+            </select>
+            <input id="txLabel" class="field full" placeholder="Libelle" required />
+            <input id="txCategory" class="field" placeholder="Categorie" />
+            <input id="txAmount" class="field" type="number" step="0.01" placeholder="Montant (€)" required />
+            <button class="btn btn-primary full" type="submit" id="txSubmitBtn">Ajouter</button>
+            <button class="btn btn-surface full hidden" type="button" id="txCancelEditBtn">Annuler la modification</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <h2 class="card-title">Depenses par categorie (mois)</h2>
+          <div id="catBreakdown" class="progress-list"></div>
+        </div>
       </div>
     </section>
 
-    <section id="view-year" class="hidden" style="display:grid;gap:18px;">
+    <!-- VUE ANNEE -->
+    <section id="view-year" class="hidden" style="display:grid;gap:16px;">
       <div class="card">
         <div class="card-title">
           <span id="yearChartTitle">Revenus vs Depenses</span>
@@ -294,6 +363,7 @@
         </div>
         <div id="annualBars" class="bars"></div>
       </div>
+
       <div class="card">
         <h2 class="card-title">Recapitulatif par mois</h2>
         <div class="table-wrap">
@@ -307,9 +377,10 @@
       </div>
     </section>
 
+    <!-- VUE REGLES -->
     <section id="view-rules" class="grid-main hidden">
       <div class="card">
-        <h2 class="card-title">Regles mensuelles</h2>
+        <h2 class="card-title">Charges fixes, recurrentes et revenus fixes</h2>
         <div class="table-wrap">
           <table>
             <thead>
@@ -319,8 +390,9 @@
           </table>
         </div>
       </div>
+
       <div class="card">
-        <h2 class="card-title">Nouvelle regle</h2>
+        <h2 class="card-title">Nouvelle regle mensuelle</h2>
         <form id="ruleForm" class="form-grid">
           <input id="ruleDay" class="field" type="number" min="1" max="28" value="1" required />
           <select id="ruleKind" class="field">
@@ -331,24 +403,62 @@
           <input id="ruleLabel" class="field full" placeholder="Libelle" required />
           <input id="ruleCategory" class="field" placeholder="Categorie" />
           <input id="ruleAmount" class="field" type="number" step="0.01" placeholder="Montant (€)" required />
-          <button class="btn btn-primary full" type="submit" style="justify-content:center;">Enregistrer</button>
+          <button class="btn btn-primary full" type="submit">Enregistrer</button>
         </form>
       </div>
     </section>
+
+    <!-- VUE OUTILS -->
+    <section id="view-tools" class="grid-main hidden">
+      <div class="card">
+        <h2 class="card-title">Plafond mensuel (depenses variables)</h2>
+        <div class="form-grid">
+          <input id="varBudgetInput" class="field full" type="number" step="10" placeholder="Ex : 400" />
+          <button id="saveBudgetCapBtn" class="btn btn-primary full" type="button">Enregistrer le plafond</button>
+        </div>
+        <div id="capStatus" class="subtitle" style="margin-top:12px;"></div>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title">Sauvegarde et donnees</h2>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;">
+          <button id="exportJsonBtn" class="btn btn-tonal">Export JSON</button>
+          <button id="exportCsvBtn" class="btn btn-surface">Export CSV</button>
+          <label class="btn btn-surface" style="cursor:pointer;">
+            Import JSON
+            <input id="importJsonInput" type="file" accept=".json" hidden />
+          </label>
+          <button id="resetDbBtn" class="btn btn-danger">Vider toute la base</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- BARRE DE NAVIGATION BASSE PILULE BLUR -->
+  <div class="bottom-nav-wrap">
+    <nav class="bottom-nav" aria-label="Navigation principale">
+      <button class="nav-btn active" data-view="month">Mois</button>
+      <button class="nav-btn" data-view="year">Annee</button>
+      <button class="nav-btn" data-view="rules">Regles</button>
+      <button class="nav-btn" data-view="tools">Outils</button>
+    </nav>
   </div>
 
   <div id="toast" class="toast"></div>
 
   <script>
-    const DB_KEY = "budget_expressive_db_v2";
+    const DB_KEY = "budget_expressive_db_v3";
     const MONTHS_FR = ["Jan", "Fev", "Mar", "Avr", "Mai", "Juin", "Juil", "Aout", "Sep", "Oct", "Nov", "Dec"];
     const KIND_LABELS = { income: "Revenu", fixed: "Fixe", recurring: "Recurrente", variable: "Variable" };
 
-    const emptyDb = () => ({ rules: [], tx: [] });
+    const emptyDb = () => ({ rules: [], tx: [], settings: { varCap: 0 } });
     let db = (() => {
       try {
         const raw = JSON.parse(localStorage.getItem(DB_KEY));
-        return raw && Array.isArray(raw.rules) && Array.isArray(raw.tx) ? raw : emptyDb();
+        if (raw && Array.isArray(raw.rules) && Array.isArray(raw.tx)) {
+          return { ...emptyDb(), ...raw, settings: { varCap: 0, ...(raw.settings || {}) } };
+        }
+        return emptyDb();
       } catch {
         return emptyDb();
       }
@@ -358,7 +468,9 @@
     const fmt = (n) => `${n.toLocaleString("fr-FR", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} €`;
 
     const monthPicker = document.getElementById("monthPicker");
+    const searchInput = document.getElementById("searchInput");
     const filterKind = document.getElementById("filterKind");
+    const sortSelect = document.getElementById("sortSelect");
     monthPicker.value = "2026-12";
     document.getElementById("txDate").value = "2026-12-25";
 
@@ -374,47 +486,118 @@
       const yTx = db.tx.filter(t => t.date.startsWith(year));
       const incM = mTx.filter(t => t.amount > 0).reduce((a, b) => a + b.amount, 0);
       const fixRecM = Math.abs(mTx.filter(t => t.kind === "fixed" || t.kind === "recurring").reduce((a, b) => a + b.amount, 0));
-      const expM = Math.abs(mTx.filter(t => t.amount < 0).reduce((a, b) => a + b.amount, 0));
+      const varM = Math.abs(mTx.filter(t => t.kind === "variable").reduce((a, b) => a + b.amount, 0));
+      const expM = fixRecM + varM;
       const balM = incM - expM;
       const balY = yTx.reduce((a, b) => a + b.amount, 0);
       const rate = incM > 0 ? Math.round((balM / incM) * 100) : 0;
+
+      const cap = Number(db.settings.varCap || 0);
+      const capText = cap > 0 ? `Plafond variable : ${fmt(varM)} / ${fmt(cap)}` : `Epargne mois : ${rate}%`;
 
       document.getElementById("kpiGrid").innerHTML = `
         <div class="kpi income"><div class="kpi-label">Revenus (${ym})</div><div class="kpi-value">${fmt(incM)}</div><div class="kpi-sub">${mTx.filter(t => t.amount > 0).length} entree(s)</div></div>
         <div class="kpi fixed"><div class="kpi-label">Fixes & Recurrentes</div><div class="kpi-value">${fmt(fixRecM)}</div><div class="kpi-sub">Socle mensuel</div></div>
         <div class="kpi spent"><div class="kpi-label">Total depenses</div><div class="kpi-value">${fmt(expM)}</div><div class="kpi-sub">Reste a vivre : ${fmt(balM)}</div></div>
-        <div class="kpi"><div class="kpi-label">Solde ${year}</div><div class="kpi-value">${fmt(balY)}</div><div class="kpi-sub">Epargne mois : ${rate}%</div></div>
+        <div class="kpi"><div class="kpi-label">Solde ${year}</div><div class="kpi-value">${fmt(balY)}</div><div class="kpi-sub">${capText}</div></div>
       `;
     }
 
     function renderMonth(ym) {
       const kind = filterKind.value;
-      const list = db.tx
-        .filter(t => t.date.startsWith(ym) && (kind === "all" || t.kind === kind))
-        .sort((a, b) => b.date.localeCompare(a.date));
+      const q = searchInput.value.trim().toLowerCase();
+      const sort = sortSelect.value;
 
+      let list = db.tx.filter(t => {
+        if (!t.date.startsWith(ym)) return false;
+        if (kind !== "all" && t.kind !== kind) return false;
+        if (q && !(t.label.toLowerCase().includes(q) || (t.category || "").toLowerCase().includes(q))) return false;
+        return true;
+      });
+
+      list.sort((a, b) => {
+        if (sort === "date_desc") return b.date.localeCompare(a.date);
+        if (sort === "date_asc") return a.date.localeCompare(b.date);
+        if (sort === "amount_desc") return Math.abs(b.amount) - Math.abs(a.amount);
+        if (sort === "amount_asc") return Math.abs(a.amount) - Math.abs(b.amount);
+        return a.label.localeCompare(b.label, "fr");
+      });
+
+      document.getElementById("txCountLabel").textContent = `${list.length} ligne${list.length > 1 ? "s" : ""}`;
       const body = document.getElementById("txBody");
       if (!list.length) {
         body.innerHTML = `<tr><td colspan="5" class="empty">Aucune operation.</td></tr>`;
-        return;
+      } else {
+        body.innerHTML = list.map(t => `
+          <tr>
+            <td>${t.date}</td>
+            <td><strong>${t.label}</strong>${t.category ? `<div class="subtitle">${t.category}</div>` : ""}</td>
+            <td><span class="pill ${t.kind}">${KIND_LABELS[t.kind]}</span></td>
+            <td class="${t.amount >= 0 ? "amount-pos" : "amount-neg"}">${fmt(t.amount)}</td>
+            <td style="text-align:right;white-space:nowrap;">
+              <button class="btn btn-surface btn-sm" data-edit-tx="${t.id}">Edit</button>
+              <button class="btn btn-danger" data-del-tx="${t.id}">Suppr.</button>
+            </td>
+          </tr>
+        `).join("");
+
+        body.querySelectorAll("[data-edit-tx]").forEach(btn => {
+          btn.onclick = () => startEditTx(Number(btn.dataset.editTx));
+        });
+        body.querySelectorAll("[data-del-tx]").forEach(btn => {
+          btn.onclick = () => {
+            db.tx = db.tx.filter(t => t.id !== Number(btn.dataset.delTx));
+            save(); render();
+          };
+        });
       }
 
-      body.innerHTML = list.map(t => `
-        <tr>
-          <td>${t.date}</td>
-          <td><strong>${t.label}</strong>${t.category ? `<div class="subtitle">${t.category}</div>` : ""}</td>
-          <td><span class="pill ${t.kind}">${KIND_LABELS[t.kind]}</span></td>
-          <td class="${t.amount >= 0 ? "amount-pos" : "amount-neg"}">${fmt(t.amount)}</td>
-          <td style="text-align:right;"><button class="btn btn-danger" data-del-tx="${t.id}">Suppr.</button></td>
-        </tr>
-      `).join("");
-
-      body.querySelectorAll("[data-del-tx]").forEach(btn => {
-        btn.onclick = () => {
-          db.tx = db.tx.filter(t => t.id !== Number(btn.dataset.delTx));
-          save(); render();
-        };
+      // Repartition par categorie
+      const expTx = db.tx.filter(t => t.date.startsWith(ym) && t.amount < 0);
+      const totalExp = expTx.reduce((a, b) => a + Math.abs(b.amount), 0);
+      const map = {};
+      expTx.forEach(t => {
+        const key = (t.category || "Sans categorie").trim();
+        map[key] = (map[key] || 0) + Math.abs(t.amount);
       });
+      const entries = Object.entries(map).sort((a, b) => b[1] - a[1]);
+      const catEl = document.getElementById("catBreakdown");
+      if (!entries.length) {
+        catEl.innerHTML = `<div class="subtitle">Aucune depense ce mois-ci.</div>`;
+      } else {
+        catEl.innerHTML = entries.map(([cat, val]) => {
+          const pct = totalExp > 0 ? Math.round((val / totalExp) * 100) : 0;
+          return `
+            <div class="prog-row">
+              <div class="prog-head"><span>${cat}</span><span>${fmt(val)} (${pct}%)</span></div>
+              <div class="prog-track"><div class="prog-fill" style="width:${pct}%"></div></div>
+            </div>
+          `;
+        }).join("");
+      }
+    }
+
+    function startEditTx(id) {
+      const tx = db.tx.find(t => t.id === id);
+      if (!tx) return;
+      document.getElementById("txEditId").value = tx.id;
+      document.getElementById("txDate").value = tx.date;
+      document.getElementById("txKind").value = tx.kind;
+      document.getElementById("txLabel").value = tx.label;
+      document.getElementById("txCategory").value = tx.category || "";
+      document.getElementById("txAmount").value = Math.abs(tx.amount);
+      document.getElementById("txFormTitle").textContent = "Modifier l'operation";
+      document.getElementById("txSubmitBtn").textContent = "Mettre a jour";
+      document.getElementById("txCancelEditBtn").classList.remove("hidden");
+    }
+
+    function resetTxForm() {
+      document.getElementById("txForm").reset();
+      document.getElementById("txEditId").value = "";
+      document.getElementById("txDate").value = `${monthPicker.value}-01`;
+      document.getElementById("txFormTitle").textContent = "Ajouter une operation";
+      document.getElementById("txSubmitBtn").textContent = "Ajouter";
+      document.getElementById("txCancelEditBtn").classList.add("hidden");
     }
 
     function renderYear(year) {
@@ -425,8 +608,7 @@
         const inc = list.filter(t => t.amount > 0).reduce((a, b) => a + b.amount, 0);
         const fixRec = Math.abs(list.filter(t => t.kind === "fixed" || t.kind === "recurring").reduce((a, b) => a + b.amount, 0));
         const vari = Math.abs(list.filter(t => t.kind === "variable").reduce((a, b) => a + b.amount, 0));
-        const exp = fixRec + vari;
-        return { label: MONTHS_FR[i], inc, fixRec, vari, exp, bal: inc - exp };
+        return { label: MONTHS_FR[i], inc, fixRec, vari, exp: fixRec + vari, bal: inc - (fixRec + vari) };
       });
 
       const maxVal = Math.max(100, ...stats.map(s => Math.max(s.inc, s.exp)));
@@ -475,43 +657,57 @@
       });
     }
 
-    function render() {
-      const ym = monthPicker.value || "2026-12";
-      const year = ym.slice(0, 4);
-      renderKPIs(ym, year);
-      renderMonth(ym);
-      renderYear(year);
-      renderRules();
+    function renderTools() {
+      document.getElementById("varBudgetInput").value = db.settings.varCap || "";
+      const cap = Number(db.settings.varCap || 0);
+      document.getElementById("capStatus").textContent = cap > 0 ? `Plafond actif : ${fmt(cap)} / mois` : "Aucun plafond defini.";
     }
 
-    document.querySelectorAll(".tab").forEach(tab => {
-      tab.onclick = () => {
-        document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
-        tab.classList.add("active");
-        const view = tab.dataset.view;
-        ["month", "year", "rules"].forEach(v => {
+    function render() {
+      const ym = monthPicker.value || "2026-12";
+      renderKPIs(ym, ym.slice(0, 4));
+      renderMonth(ym);
+      renderYear(ym.slice(0, 4));
+      renderRules();
+      renderTools();
+    }
+
+    document.querySelectorAll(".nav-btn").forEach(btn => {
+      btn.onclick = () => {
+        document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        const view = btn.dataset.view;
+        ["month", "year", "rules", "tools"].forEach(v => {
           document.getElementById(`view-${v}`).classList.toggle("hidden", v !== view);
         });
+        window.scrollTo({ top: 0, behavior: "smooth" });
       };
     });
 
     document.getElementById("txForm").onsubmit = e => {
       e.preventDefault();
+      const editId = document.getElementById("txEditId").value;
       const kind = document.getElementById("txKind").value;
       const rawAmt = Math.abs(parseFloat(document.getElementById("txAmount").value));
-      db.tx.push({
-        id: Date.now(),
+      const payload = {
         date: document.getElementById("txDate").value,
         label: document.getElementById("txLabel").value.trim(),
         category: document.getElementById("txCategory").value.trim(),
         kind,
         amount: kind === "income" ? rawAmt : -rawAmt
-      });
-      save(); render();
-      e.target.reset();
-      document.getElementById("txDate").value = `${monthPicker.value}-01`;
-      toast("Ajoute");
+      };
+      if (editId) {
+        const idx = db.tx.findIndex(t => t.id === Number(editId));
+        if (idx >= 0) db.tx[idx] = { ...db.tx[idx], ...payload };
+        toast("Modifie");
+      } else {
+        db.tx.push({ id: Date.now(), ...payload });
+        toast("Ajoute");
+      }
+      save(); render(); resetTxForm();
     };
+
+    document.getElementById("txCancelEditBtn").onclick = resetTxForm;
 
     document.getElementById("ruleForm").onsubmit = e => {
       e.preventDefault();
@@ -525,8 +721,7 @@
         kind,
         amount: kind === "income" ? rawAmt : -rawAmt
       });
-      save(); render();
-      e.target.reset();
+      save(); render(); e.target.reset();
       toast("Regle ajoutee");
     };
 
@@ -542,6 +737,12 @@
       });
       save(); render();
       toast(added ? `${added} ligne(s) generee(s)` : "Deja a jour");
+    };
+
+    document.getElementById("saveBudgetCapBtn").onclick = () => {
+      db.settings.varCap = Math.max(0, parseFloat(document.getElementById("varBudgetInput").value) || 0);
+      save(); render();
+      toast("Plafond enregistre");
     };
 
     document.getElementById("exportJsonBtn").onclick = () => {
@@ -570,7 +771,7 @@
         try {
           const parsed = JSON.parse(reader.result);
           if (Array.isArray(parsed.tx) && Array.isArray(parsed.rules)) {
-            db = parsed;
+            db = { ...emptyDb(), ...parsed, settings: { varCap: 0, ...(parsed.settings || {}) } };
             save(); render();
             toast("Import ok");
           }
@@ -587,7 +788,9 @@
     };
 
     monthPicker.onchange = render;
+    searchInput.oninput = render;
     filterKind.onchange = render;
+    sortSelect.onchange = render;
     render();
   </script>
 </body>
