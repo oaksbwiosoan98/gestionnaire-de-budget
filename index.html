@@ -36,7 +36,7 @@
       --md-on-error-container: #410002;
 
       --md-outline: rgba(73, 69, 79, 0.2);
-      --nav-glass: rgba(247, 242, 250, 0.72);
+      --nav-glass: rgba(247, 242, 250, 0.78);
       --nav-border: rgba(255, 255, 255, 0.65);
 
       --radius-xl: 28px;
@@ -76,7 +76,7 @@
         --md-on-error-container: #ffdad6;
 
         --md-outline: rgba(202, 196, 208, 0.18);
-        --nav-glass: rgba(27, 24, 36, 0.72);
+        --nav-glass: rgba(27, 24, 36, 0.78);
         --nav-border: rgba(255, 255, 255, 0.12);
         --shadow-soft: 0 10px 30px rgba(0, 0, 0, 0.28);
         --shadow-float: 0 14px 40px rgba(0, 0, 0, 0.5);
@@ -90,7 +90,7 @@
       background: var(--md-surface);
       color: var(--md-on-surface);
       min-height: 100vh;
-      padding: 18px 18px 116px;
+      padding: 18px 18px 160px;
       line-height: 1.4;
     }
 
@@ -195,7 +195,6 @@
     .prog-head { display: flex; justify-content: space-between; font-size: 13px; font-weight: 700; }
     .prog-track { height: 10px; border-radius: var(--radius-pill); background: var(--md-surface-container-high); overflow: hidden; }
     .prog-fill { height: 100%; border-radius: var(--radius-pill); background: var(--md-primary); transition: width 0.25s ease; }
-    .prog-fill.warn { background: var(--md-error); }
 
     .bars {
       display: grid; grid-template-columns: repeat(12, minmax(0, 1fr));
@@ -220,12 +219,24 @@
       transition: font-variation-settings 0.2s ease, transform 0.2s var(--spring);
     }
 
+    /* Dégradé de masquage en bas pour éviter que le texte ne bave sous la pilule */
+    .bottom-fade {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 120px;
+      background: linear-gradient(to top, var(--md-surface) 38%, transparent);
+      pointer-events: none;
+      z-index: 40;
+    }
+
     /* Barre de navigation basse pilule blur */
     .bottom-nav-wrap {
       position: fixed;
       left: 0;
       right: 0;
-      bottom: max(16px, env(safe-area-inset-bottom));
+      bottom: calc(env(safe-area-inset-bottom) + 18px);
       display: flex;
       justify-content: center;
       padding: 0 14px;
@@ -285,7 +296,8 @@
 
     @media (max-width: 960px) { .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } .grid-main { grid-template-columns: 1fr; } }
     @media (max-width: 560px) {
-      body { padding: 12px 12px 108px; }
+      body { padding: 12px 12px 170px; }
+      .bottom-nav-wrap { bottom: calc(env(safe-area-inset-bottom) + 64px); }
       .kpis { grid-template-columns: 1fr; }
       .form-grid { grid-template-columns: 1fr; }
       .nav-btn { padding: 10px 12px; font-size: 12px; }
@@ -305,7 +317,7 @@
 
       <div class="controls">
         <input id="monthPicker" class="field" type="month" />
-        <button id="genRecurringBtn" class="btn btn-tonal">Generer le mois</button>
+        <button id="genRecurringBtn" class="btn btn-tonal">Générer le mois</button>
       </div>
     </header>
 
@@ -315,7 +327,7 @@
     <section id="view-month" class="grid-main">
       <div class="card">
         <div class="card-title">
-          <span>Operations du mois</span>
+          <span>Opérations du mois</span>
           <span class="subtitle" id="txCountLabel">0 ligne</span>
         </div>
 
@@ -325,22 +337,22 @@
             <option value="all">Tous types</option>
             <option value="income">Revenus</option>
             <option value="fixed">Fixes</option>
-            <option value="recurring">Recurrentes</option>
+            <option value="recurring">Récurrentes</option>
             <option value="variable">Variables</option>
           </select>
           <select id="sortSelect" class="field">
-            <option value="date_desc">Date (recent)</option>
+            <option value="date_desc">Date (récent)</option>
             <option value="date_asc">Date (ancien)</option>
             <option value="amount_desc">Montant (+ grand)</option>
             <option value="amount_asc">Montant (+ petit)</option>
-            <option value="label_asc">Libelle (A-Z)</option>
+            <option value="label_asc">Libellé (A-Z)</option>
           </select>
         </div>
 
         <div class="table-wrap">
           <table>
             <thead>
-              <tr><th>Date</th><th>Libelle</th><th>Type</th><th>Montant</th><th></th></tr>
+              <tr><th>Date</th><th>Libellé</th><th>Type</th><th>Montant</th><th></th></tr>
             </thead>
             <tbody id="txBody"></tbody>
           </table>
@@ -349,18 +361,18 @@
 
       <div style="display:grid;gap:16px;">
         <div class="card">
-          <h2 class="card-title" id="txFormTitle">Ajouter une operation</h2>
+          <h2 class="card-title" id="txFormTitle">Ajouter une opération</h2>
           <form id="txForm" class="form-grid">
             <input id="txEditId" type="hidden" />
             <input id="txDate" class="field" type="date" required />
             <select id="txKind" class="field">
-              <option value="variable">Depense variable</option>
+              <option value="variable">Dépense variable</option>
               <option value="fixed">Charge fixe</option>
-              <option value="recurring">Charge recurrente</option>
+              <option value="recurring">Charge récurrente</option>
               <option value="income">Revenu</option>
             </select>
-            <input id="txLabel" class="field full" placeholder="Libelle" required />
-            <input id="txCategory" class="field" placeholder="Categorie" />
+            <input id="txLabel" class="field full" placeholder="Libellé" required />
+            <input id="txCategory" class="field" placeholder="Catégorie" />
             <input id="txAmount" class="field" type="number" step="0.01" placeholder="Montant (€)" required />
             <button class="btn btn-primary full" type="submit" id="txSubmitBtn">Ajouter</button>
             <button class="btn btn-surface full hidden" type="button" id="txCancelEditBtn">Annuler la modification</button>
@@ -368,28 +380,28 @@
         </div>
 
         <div class="card">
-          <h2 class="card-title">Depenses par categorie (mois)</h2>
+          <h2 class="card-title">Dépenses par catégorie (mois)</h2>
           <div id="catBreakdown" class="progress-list"></div>
         </div>
       </div>
     </section>
 
-    <!-- VUE ANNEE -->
+    <!-- VUE ANNÉE -->
     <section id="view-year" class="hidden" style="display:grid;gap:16px;">
       <div class="card">
         <div class="card-title">
-          <span id="yearChartTitle">Revenus vs Depenses</span>
-          <span class="subtitle">Vert : revenus | Violet : depenses</span>
+          <span id="yearChartTitle">Revenus vs Dépenses</span>
+          <span class="subtitle">Vert : revenus | Violet : dépenses</span>
         </div>
         <div id="annualBars" class="bars"></div>
       </div>
 
       <div class="card">
-        <h2 class="card-title">Recapitulatif par mois</h2>
+        <h2 class="card-title">Récapitulatif par mois</h2>
         <div class="table-wrap">
           <table>
             <thead>
-              <tr><th>Mois</th><th>Revenus</th><th>Fixes + Recurrentes</th><th>Variables</th><th>Solde</th></tr>
+              <tr><th>Mois</th><th>Revenus</th><th>Fixes + Récurrentes</th><th>Variables</th><th>Solde</th></tr>
             </thead>
             <tbody id="yearTableBody"></tbody>
           </table>
@@ -397,14 +409,14 @@
       </div>
     </section>
 
-    <!-- VUE REGLES -->
+    <!-- VUE RÈGLES -->
     <section id="view-rules" class="grid-main hidden">
       <div class="card">
-        <h2 class="card-title">Charges fixes, recurrentes et revenus fixes</h2>
+        <h2 class="card-title">Charges fixes, récurrentes et revenus fixes</h2>
         <div class="table-wrap">
           <table>
             <thead>
-              <tr><th>Jour</th><th>Libelle</th><th>Type</th><th>Montant</th><th></th></tr>
+              <tr><th>Jour</th><th>Libellé</th><th>Type</th><th>Montant</th><th></th></tr>
             </thead>
             <tbody id="rulesBody"></tbody>
           </table>
@@ -412,16 +424,16 @@
       </div>
 
       <div class="card">
-        <h2 class="card-title">Nouvelle regle mensuelle</h2>
+        <h2 class="card-title">Nouvelle règle mensuelle</h2>
         <form id="ruleForm" class="form-grid">
           <input id="ruleDay" class="field" type="number" min="1" max="28" value="1" required />
           <select id="ruleKind" class="field">
             <option value="fixed">Charge fixe</option>
-            <option value="recurring">Charge recurrente</option>
+            <option value="recurring">Charge récurrente</option>
             <option value="income">Revenu fixe</option>
           </select>
-          <input id="ruleLabel" class="field full" placeholder="Libelle" required />
-          <input id="ruleCategory" class="field" placeholder="Categorie" />
+          <input id="ruleLabel" class="field full" placeholder="Libellé" required />
+          <input id="ruleCategory" class="field" placeholder="Catégorie" />
           <input id="ruleAmount" class="field" type="number" step="0.01" placeholder="Montant (€)" required />
           <button class="btn btn-primary full" type="submit">Enregistrer</button>
         </form>
@@ -431,7 +443,7 @@
     <!-- VUE OUTILS -->
     <section id="view-tools" class="grid-main hidden">
       <div class="card">
-        <h2 class="card-title">Plafond mensuel (depenses variables)</h2>
+        <h2 class="card-title">Plafond mensuel (dépenses variables)</h2>
         <div class="form-grid">
           <input id="varBudgetInput" class="field full" type="number" step="10" placeholder="Ex : 400" />
           <button id="saveBudgetCapBtn" class="btn btn-primary full" type="button">Enregistrer le plafond</button>
@@ -440,7 +452,7 @@
       </div>
 
       <div class="card">
-        <h2 class="card-title">Sauvegarde et donnees</h2>
+        <h2 class="card-title">Sauvegarde et données</h2>
         <div style="display:flex;flex-wrap:wrap;gap:10px;">
           <button id="exportJsonBtn" class="btn btn-tonal">Export JSON</button>
           <button id="exportCsvBtn" class="btn btn-surface">Export CSV</button>
@@ -454,6 +466,8 @@
     </section>
   </div>
 
+  <div class="bottom-fade"></div>
+
   <!-- BARRE DE NAVIGATION BASSE PILULE BLUR -->
   <div class="bottom-nav-wrap">
     <nav class="bottom-nav" aria-label="Navigation principale">
@@ -463,11 +477,11 @@
       </button>
       <button class="nav-btn" data-view="year">
         <span class="material-symbols-rounded">bar_chart</span>
-        <span>Annee</span>
+        <span>Année</span>
       </button>
       <button class="nav-btn" data-view="rules">
         <span class="material-symbols-rounded">event_repeat</span>
-        <span>Regles</span>
+        <span>Règles</span>
       </button>
       <button class="nav-btn" data-view="tools">
         <span class="material-symbols-rounded">tune</span>
@@ -480,8 +494,8 @@
 
   <script>
     const DB_KEY = "budget_expressive_db_v3";
-    const MONTHS_FR = ["Jan", "Fev", "Mar", "Avr", "Mai", "Juin", "Juil", "Aout", "Sep", "Oct", "Nov", "Dec"];
-    const KIND_LABELS = { income: "Revenu", fixed: "Fixe", recurring: "Recurrente", variable: "Variable" };
+    const MONTHS_FR = ["Jan", "Fév", "Mar", "Avr", "Mai", "Juin", "Juil", "Août", "Sep", "Oct", "Nov", "Déc"];
+    const KIND_LABELS = { income: "Revenu", fixed: "Fixe", recurring: "Récurrente", variable: "Variable" };
 
     const emptyDb = () => ({ rules: [], tx: [], settings: { varCap: 0 } });
     let db = (() => {
@@ -525,12 +539,12 @@
       const rate = incM > 0 ? Math.round((balM / incM) * 100) : 0;
 
       const cap = Number(db.settings.varCap || 0);
-      const capText = cap > 0 ? `Plafond variable : ${fmt(varM)} / ${fmt(cap)}` : `Epargne mois : ${rate}%`;
+      const capText = cap > 0 ? `Plafond variable : ${fmt(varM)} / ${fmt(cap)}` : `Épargne mois : ${rate}%`;
 
       document.getElementById("kpiGrid").innerHTML = `
-        <div class="kpi income"><div class="kpi-label">Revenus (${ym})</div><div class="kpi-value">${fmt(incM)}</div><div class="kpi-sub">${mTx.filter(t => t.amount > 0).length} entree(s)</div></div>
-        <div class="kpi fixed"><div class="kpi-label">Fixes & Recurrentes</div><div class="kpi-value">${fmt(fixRecM)}</div><div class="kpi-sub">Socle mensuel</div></div>
-        <div class="kpi spent"><div class="kpi-label">Total depenses</div><div class="kpi-value">${fmt(expM)}</div><div class="kpi-sub">Reste a vivre : ${fmt(balM)}</div></div>
+        <div class="kpi income"><div class="kpi-label">Revenus (${ym})</div><div class="kpi-value">${fmt(incM)}</div><div class="kpi-sub">${mTx.filter(t => t.amount > 0).length} entrée(s)</div></div>
+        <div class="kpi fixed"><div class="kpi-label">Fixes & Récurrentes</div><div class="kpi-value">${fmt(fixRecM)}</div><div class="kpi-sub">Socle mensuel</div></div>
+        <div class="kpi spent"><div class="kpi-label">Total dépenses</div><div class="kpi-value">${fmt(expM)}</div><div class="kpi-sub">Reste à vivre : ${fmt(balM)}</div></div>
         <div class="kpi"><div class="kpi-label">Solde ${year}</div><div class="kpi-value">${fmt(balY)}</div><div class="kpi-sub">${capText}</div></div>
       `;
     }
@@ -558,7 +572,7 @@
       document.getElementById("txCountLabel").textContent = `${list.length} ligne${list.length > 1 ? "s" : ""}`;
       const body = document.getElementById("txBody");
       if (!list.length) {
-        body.innerHTML = `<tr><td colspan="5" class="empty">Aucune operation.</td></tr>`;
+        body.innerHTML = `<tr><td colspan="5" class="empty">Aucune opération.</td></tr>`;
       } else {
         body.innerHTML = list.map(t => `
           <tr>
@@ -567,7 +581,7 @@
             <td><span class="pill ${t.kind}">${KIND_LABELS[t.kind]}</span></td>
             <td class="${t.amount >= 0 ? "amount-pos" : "amount-neg"}">${fmt(t.amount)}</td>
             <td style="text-align:right;white-space:nowrap;">
-              <button class="btn btn-surface btn-sm" data-edit-tx="${t.id}">Edit</button>
+              <button class="btn btn-surface btn-sm" data-edit-tx="${t.id}">Éditer</button>
               <button class="btn btn-danger" data-del-tx="${t.id}">Suppr.</button>
             </td>
           </tr>
@@ -588,13 +602,13 @@
       const totalExp = expTx.reduce((a, b) => a + Math.abs(b.amount), 0);
       const map = {};
       expTx.forEach(t => {
-        const key = (t.category || "Sans categorie").trim();
+        const key = (t.category || "Sans catégorie").trim();
         map[key] = (map[key] || 0) + Math.abs(t.amount);
       });
       const entries = Object.entries(map).sort((a, b) => b[1] - a[1]);
       const catEl = document.getElementById("catBreakdown");
       if (!entries.length) {
-        catEl.innerHTML = `<div class="subtitle">Aucune depense ce mois-ci.</div>`;
+        catEl.innerHTML = `<div class="subtitle">Aucune dépense ce mois-ci.</div>`;
       } else {
         catEl.innerHTML = entries.map(([cat, val]) => {
           const pct = totalExp > 0 ? Math.round((val / totalExp) * 100) : 0;
@@ -617,8 +631,8 @@
       document.getElementById("txLabel").value = tx.label;
       document.getElementById("txCategory").value = tx.category || "";
       document.getElementById("txAmount").value = Math.abs(tx.amount);
-      document.getElementById("txFormTitle").textContent = "Modifier l'operation";
-      document.getElementById("txSubmitBtn").textContent = "Mettre a jour";
+      document.getElementById("txFormTitle").textContent = "Modifier l'opération";
+      document.getElementById("txSubmitBtn").textContent = "Mettre à jour";
       document.getElementById("txCancelEditBtn").classList.remove("hidden");
     }
 
@@ -626,13 +640,13 @@
       document.getElementById("txForm").reset();
       document.getElementById("txEditId").value = "";
       document.getElementById("txDate").value = `${monthPicker.value}-01`;
-      document.getElementById("txFormTitle").textContent = "Ajouter une operation";
+      document.getElementById("txFormTitle").textContent = "Ajouter une opération";
       document.getElementById("txSubmitBtn").textContent = "Ajouter";
       document.getElementById("txCancelEditBtn").classList.add("hidden");
     }
 
     function renderYear(year) {
-      document.getElementById("yearChartTitle").textContent = `Revenus vs Depenses (${year})`;
+      document.getElementById("yearChartTitle").textContent = `Revenus vs Dépenses (${year})`;
       const stats = Array.from({ length: 12 }, (_, i) => {
         const ym = `${year}-${String(i + 1).padStart(2, "0")}`;
         const list = db.tx.filter(t => t.date.startsWith(ym));
@@ -667,7 +681,7 @@
     function renderRules() {
       const body = document.getElementById("rulesBody");
       if (!db.rules.length) {
-        body.innerHTML = `<tr><td colspan="5" class="empty">Aucune regle.</td></tr>`;
+        body.innerHTML = `<tr><td colspan="5" class="empty">Aucune règle.</td></tr>`;
         return;
       }
       body.innerHTML = db.rules.slice().sort((a, b) => a.day - b.day).map(r => `
@@ -691,7 +705,7 @@
     function renderTools() {
       document.getElementById("varBudgetInput").value = db.settings.varCap || "";
       const cap = Number(db.settings.varCap || 0);
-      document.getElementById("capStatus").textContent = cap > 0 ? `Plafond actif : ${fmt(cap)} / mois` : "Aucun plafond defini.";
+      document.getElementById("capStatus").textContent = cap > 0 ? `Plafond actif : ${fmt(cap)} / mois` : "Aucun plafond défini.";
     }
 
     function render() {
@@ -730,10 +744,10 @@
       if (editId) {
         const idx = db.tx.findIndex(t => t.id === Number(editId));
         if (idx >= 0) db.tx[idx] = { ...db.tx[idx], ...payload };
-        toast("Modifie");
+        toast("Modifié");
       } else {
         db.tx.push({ id: Date.now(), ...payload });
-        toast("Ajoute");
+        toast("Ajouté");
       }
       save(); render(); resetTxForm();
     };
@@ -753,7 +767,7 @@
         amount: kind === "income" ? rawAmt : -rawAmt
       });
       save(); render(); e.target.reset();
-      toast("Regle ajoutee");
+      toast("Règle ajoutée");
     };
 
     document.getElementById("genRecurringBtn").onclick = () => {
@@ -767,13 +781,13 @@
         }
       });
       save(); render();
-      toast(added ? `${added} ligne(s) generee(s)` : "Deja a jour");
+      toast(added ? `${added} ligne(s) générée(s)` : "Déjà à jour");
     };
 
     document.getElementById("saveBudgetCapBtn").onclick = () => {
       db.settings.varCap = Math.max(0, parseFloat(document.getElementById("varBudgetInput").value) || 0);
       save(); render();
-      toast("Plafond enregistre");
+      toast("Plafond enregistré");
     };
 
     document.getElementById("exportJsonBtn").onclick = () => {
@@ -785,7 +799,7 @@
     };
 
     document.getElementById("exportCsvBtn").onclick = () => {
-      const rows = [["Date", "Libelle", "Categorie", "Type", "Montant"]];
+      const rows = [["Date", "Libellé", "Catégorie", "Type", "Montant"]];
       db.tx.forEach(t => rows.push([t.date, `"${t.label.replace(/"/g, '""')}"`, `"${(t.category || "").replace(/"/g, '""')}"`, t.kind, t.amount]));
       const blob = new Blob([rows.map(r => r.join(";")).join("\n")], { type: "text/csv;charset=utf-8" });
       const a = document.createElement("a");
@@ -804,7 +818,7 @@
           if (Array.isArray(parsed.tx) && Array.isArray(parsed.rules)) {
             db = { ...emptyDb(), ...parsed, settings: { varCap: 0, ...(parsed.settings || {}) } };
             save(); render();
-            toast("Import ok");
+            toast("Import réussi");
           }
         } catch { toast("JSON invalide"); }
       };
@@ -812,10 +826,10 @@
     };
 
     document.getElementById("resetDbBtn").onclick = () => {
-      if (!confirm("Effacer toutes les operations et regles ?")) return;
+      if (!confirm("Effacer toutes les opérations et règles ?")) return;
       db = emptyDb();
       save(); render();
-      toast("Base videe");
+      toast("Base vidée");
     };
 
     monthPicker.onchange = render;
