@@ -6,303 +6,70 @@
   <title>Budget Expressive</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@6..144,400..800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,500,0..1,0" />
   <style>
-    :root {
-      --md-surface: #f7f2fa;
-      --md-surface-container-low: #ffffff;
-      --md-surface-container: #f0eaf6;
-      --md-surface-container-high: #e6def0;
-      --md-surface-container-highest: #dbd0ea;
-      --md-on-surface: #1d192b;
-      --md-on-surface-variant: #49454f;
-
-      --md-primary: #5b3fd6;
-      --md-on-primary: #ffffff;
-      --md-primary-container: #e4ddff;
-      --md-on-primary-container: #190064;
-
-      --md-secondary: #0f766e;
-      --md-secondary-container: #ccf2ee;
-      --md-on-secondary-container: #00201d;
-
-      --md-tertiary: #c2410c;
-      --md-tertiary-container: #ffedd5;
-      --md-on-tertiary-container: #3a0f00;
-
-      --md-error: #ba1a1a;
-      --md-error-container: #ffdad6;
-      --md-on-error-container: #410002;
-
-      --md-outline: rgba(73, 69, 79, 0.2);
-      --nav-glass: rgba(247, 242, 250, 0.78);
-      --nav-border: rgba(255, 255, 255, 0.65);
-
-      --radius-xl: 28px;
-      --radius-lg: 22px;
-      --radius-md: 16px;
-      --radius-pill: 999px;
-      --shadow-soft: 0 8px 28px rgba(29, 25, 43, 0.06);
-      --shadow-float: 0 14px 36px rgba(29, 25, 43, 0.16);
-      --spring: cubic-bezier(0.2, 0.9, 0.25, 1.15);
-    }
-
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --md-surface: #121018;
-        --md-surface-container-low: #1b1824;
-        --md-surface-container: #221e2e;
-        --md-surface-container-high: #2b263a;
-        --md-surface-container-highest: #363049;
-        --md-on-surface: #ece6f0;
-        --md-on-surface-variant: #cac4d0;
-
-        --md-primary: #c9beff;
-        --md-on-primary: #2d009d;
-        --md-primary-container: #4225b8;
-        --md-on-primary-container: #e4ddff;
-
-        --md-secondary: #6ee7dc;
-        --md-secondary-container: #004f49;
-        --md-on-secondary-container: #ccf2ee;
-
-        --md-tertiary: #ffb68e;
-        --md-tertiary-container: #7c2d12;
-        --md-on-tertiary-container: #ffedd5;
-
-        --md-error: #ffb4ab;
-        --md-error-container: #93000a;
-        --md-on-error-container: #ffdad6;
-
-        --md-outline: rgba(202, 196, 208, 0.18);
-        --nav-glass: rgba(27, 24, 36, 0.78);
-        --nav-border: rgba(255, 255, 255, 0.12);
-        --shadow-soft: 0 10px 30px rgba(0, 0, 0, 0.28);
-        --shadow-float: 0 14px 40px rgba(0, 0, 0, 0.5);
-      }
-    }
-
-    * { box-sizing: border-box; }
-    html, body { margin: 0; padding: 0; }
-    body {
-      font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
-      background: var(--md-surface);
-      color: var(--md-on-surface);
-      min-height: 100vh;
-      padding: 18px 18px 160px;
-      line-height: 1.4;
-    }
-
-    .app { max-width: 1180px; margin: 0 auto; display: grid; gap: 16px; }
-
-    .topbar {
-      background: var(--md-surface-container-low);
-      border-radius: var(--radius-xl);
-      padding: 18px 22px;
-      box-shadow: var(--shadow-soft);
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-    .brand { display: flex; align-items: center; gap: 12px; }
-    .brand-badge {
-      width: 44px; height: 44px; border-radius: 16px;
-      background: var(--md-primary-container); color: var(--md-on-primary-container);
-      display: grid; place-items: center; font-weight: 800; font-size: 19px;
-      transform: rotate(-4deg);
-    }
-    h1 { margin: 0; font-size: 22px; font-weight: 800; letter-spacing: -0.02em; }
-    .subtitle { font-size: 12px; color: var(--md-on-surface-variant); font-weight: 600; }
-
-    .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-    input, select, button { font: inherit; color: var(--md-on-surface); outline: none; }
-
-    .field {
-      background: var(--md-surface-container); border: 1px solid transparent;
-      border-radius: var(--radius-pill); padding: 9px 14px; font-size: 14px; font-weight: 600;
-    }
-    .field:focus { border-color: var(--md-primary); background: var(--md-surface-container-low); }
-
-    .btn {
-      border: none; border-radius: var(--radius-pill); padding: 9px 16px;
-      font-size: 13px; font-weight: 700; cursor: pointer;
-      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-      transition: transform 0.16s var(--spring);
-    }
-    .btn:active { transform: scale(0.95); }
-    .btn-primary { background: var(--md-primary); color: var(--md-on-primary); }
-    .btn-tonal { background: var(--md-primary-container); color: var(--md-on-primary-container); }
-    .btn-surface { background: var(--md-surface-container-high); color: var(--md-on-surface); }
-    .btn-danger { background: var(--md-error-container); color: var(--md-on-error-container); padding: 6px 11px; font-size: 12px; }
-    .btn-sm { padding: 6px 11px; font-size: 12px; }
-
-    .kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
-    .kpi {
-      border-radius: var(--radius-xl); padding: 18px;
-      background: var(--md-surface-container-low); box-shadow: var(--shadow-soft);
-      display: grid; gap: 4px;
-    }
-    .kpi.income { background: var(--md-secondary-container); color: var(--md-on-secondary-container); }
-    .kpi.fixed { background: var(--md-primary-container); color: var(--md-on-primary-container); }
-    .kpi.spent { background: var(--md-tertiary-container); color: var(--md-on-tertiary-container); }
-    .kpi-label { font-size: 12px; font-weight: 700; opacity: 0.82; }
-    .kpi-value { font-size: 26px; font-weight: 800; letter-spacing: -0.03em; }
-    .kpi-sub { font-size: 12px; font-weight: 600; opacity: 0.78; }
-
-    .grid-main { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 16px; align-items: start; }
-    .card {
-      background: var(--md-surface-container-low); border-radius: var(--radius-xl);
-      padding: 20px; box-shadow: var(--shadow-soft);
-    }
-    .card-title {
-      margin: 0 0 12px; font-size: 17px; font-weight: 800;
-      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px;
-    }
-
-    .toolbar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
-    .toolbar .field { border-radius: var(--radius-md); padding: 8px 12px; font-size: 13px; }
-    .toolbar input[type="search"] { flex: 1; min-width: 150px; }
-
-    .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-    .form-grid .full { grid-column: 1 / -1; }
-    .form-grid .field { width: 100%; border-radius: var(--radius-md); }
-
-    .pill {
-      display: inline-flex; align-items: center; padding: 4px 10px;
-      border-radius: var(--radius-pill); font-size: 11px; font-weight: 800; white-space: nowrap;
-    }
-    .pill.income { background: var(--md-secondary-container); color: var(--md-on-secondary-container); }
-    .pill.fixed { background: var(--md-primary-container); color: var(--md-on-primary-container); }
-    .pill.recurring { background: var(--md-surface-container-highest); color: var(--md-on-surface); }
-    .pill.variable { background: var(--md-tertiary-container); color: var(--md-on-tertiary-container); }
-
-    .table-wrap { overflow-x: auto; }
-    table { width: 100%; border-collapse: collapse; font-size: 14px; }
-    th {
-      text-align: left; padding: 10px 8px; font-size: 11px; text-transform: uppercase;
-      letter-spacing: 0.04em; color: var(--md-on-surface-variant); border-bottom: 1px solid var(--md-outline);
-    }
-    td { padding: 11px 8px; border-bottom: 1px solid var(--md-outline); vertical-align: middle; }
-    tr:last-child td { border-bottom: none; }
-    .amount-pos { color: var(--md-secondary); font-weight: 800; }
-    .amount-neg { color: var(--md-on-surface); font-weight: 800; }
-
-    .progress-list { display: grid; gap: 10px; }
-    .prog-row { display: grid; gap: 4px; }
-    .prog-head { display: flex; justify-content: space-between; font-size: 13px; font-weight: 700; }
-    .prog-track { height: 10px; border-radius: var(--radius-pill); background: var(--md-surface-container-high); overflow: hidden; }
-    .prog-fill { height: 100%; border-radius: var(--radius-pill); background: var(--md-primary); transition: width 0.25s ease; }
-
-    .bars {
-      display: grid; grid-template-columns: repeat(12, minmax(0, 1fr));
-      gap: 6px; align-items: end; height: 190px; padding: 14px 4px 4px;
-    }
-    .bar-col { display: grid; grid-template-rows: 1fr auto; gap: 6px; height: 100%; align-items: end; text-align: center; }
-    .bar-track { height: 100%; display: flex; align-items: end; justify-content: center; gap: 3px; }
-    .bar { width: 44%; min-height: 4px; border-radius: 8px 8px 4px 4px; }
-    .bar.inc { background: var(--md-secondary); }
-    .bar.exp { background: var(--md-primary); }
-    .bar-label { font-size: 11px; font-weight: 700; color: var(--md-on-surface-variant); }
-
-    /* Material Symbols Rounded */
-    .material-symbols-rounded {
-      font-family: "Material Symbols Rounded";
-      font-weight: normal;
-      font-style: normal;
-      font-size: 22px;
-      line-height: 1;
-      display: inline-block;
-      font-variation-settings: "FILL" 0, "wght" 500, "GRAD" 0, "opsz" 24;
-      transition: font-variation-settings 0.2s ease, transform 0.2s var(--spring);
-    }
-
-    /* Dégradé de masquage en bas pour éviter que le texte ne bave sous la pilule */
-    .bottom-fade {
-      position: fixed;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      height: 120px;
-      background: linear-gradient(to top, var(--md-surface) 38%, transparent);
-      pointer-events: none;
-      z-index: 40;
-    }
-
-    /* Barre de navigation basse pilule blur */
-    .bottom-nav-wrap {
-      position: fixed;
-      left: 0;
-      right: 0;
-      bottom: calc(env(safe-area-inset-bottom) + 18px);
-      display: flex;
-      justify-content: center;
-      padding: 0 14px;
-      pointer-events: none;
-      z-index: 50;
-    }
-    .bottom-nav {
-      pointer-events: auto;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      padding: 6px;
-      border-radius: var(--radius-pill);
-      background: var(--nav-glass);
-      backdrop-filter: blur(22px) saturate(180%);
-      -webkit-backdrop-filter: blur(22px) saturate(180%);
-      border: 1px solid var(--nav-border);
-      box-shadow: var(--shadow-float);
-      max-width: 100%;
-      overflow-x: auto;
-    }
-    .nav-btn {
-      border: none;
-      background: transparent;
-      color: var(--md-on-surface-variant);
-      border-radius: var(--radius-pill);
-      padding: 10px 16px;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-      white-space: nowrap;
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      transition: background 0.22s, color 0.22s, transform 0.16s var(--spring);
-    }
-    .nav-btn:active { transform: scale(0.95); }
-    .nav-btn.active {
-      background: var(--md-primary);
-      color: var(--md-on-primary);
-    }
-    .nav-btn.active .material-symbols-rounded {
-      font-variation-settings: "FILL" 1, "wght" 600, "GRAD" 0, "opsz" 24;
-      transform: scale(1.06);
-    }
-
-    .hidden { display: none !important; }
-    .empty { text-align: center; padding: 22px; color: var(--md-on-surface-variant); font-weight: 600; }
-    .toast {
-      position: fixed; top: 18px; right: 18px; background: var(--md-on-surface);
-      color: var(--md-surface); padding: 10px 16px; border-radius: var(--radius-pill);
-      font-weight: 700; font-size: 13px; box-shadow: var(--shadow-soft);
-      opacity: 0; transform: translateY(-8px); pointer-events: none;
-      transition: opacity 0.2s, transform 0.2s; z-index: 60;
-    }
-    .toast.show { opacity: 1; transform: translateY(0); }
-
-    @media (max-width: 960px) { .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } .grid-main { grid-template-columns: 1fr; } }
-    @media (max-width: 560px) {
-      body { padding: 12px 12px 170px; }
-      .bottom-nav-wrap { bottom: calc(env(safe-area-inset-bottom) + 64px); }
-      .kpis { grid-template-columns: 1fr; }
-      .form-grid { grid-template-columns: 1fr; }
-      .nav-btn { padding: 10px 12px; font-size: 12px; }
-    }
-  </style>
+:root{--bg:#f5fbf3;--s1:#eaf2e8;--s2:#dfe9dd;--on:#141d17;--mut:#48554b;--p:#006c45;--onp:#fff;--pc:#93f7c0;--onpc:#002112;--sc:#d0e8d8;--tc:#ffdbcc;--ontc:#4a1b00;--err:#b3261e;--ec:#ffdad6;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#0e1510;--s1:#1a221c;--s2:#252e27;--on:#dee5dc;--mut:#bdcabd;--p:#77daa5;--onp:#003822;--pc:#005233;--onpc:#93f7c0;--sc:#364b3f;--tc:#753400;--ontc:#ffdbcc;--err:#ffb4ab;--ec:#73110d;color-scheme:dark}}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font:500 15px/1.4 "Google Sans Flex",system-ui,sans-serif;background:var(--bg);color:var(--on)}
+.app{max-width:1000px;margin:auto;padding:calc(16px + env(safe-area-inset-top)) 16px calc(130px + env(safe-area-inset-bottom));display:grid;gap:14px}
+.hidden{display:none!important}
+.topbar,.controls,.card-title,.prog-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+h1{font-size:26px;font-weight:800;letter-spacing:-.02em}
+.brand-badge,.brand .subtitle{display:none}
+.controls{width:100%;flex-wrap:nowrap}.controls #monthPicker{flex:1;min-width:0}
+.subtitle{color:var(--mut);font-size:13px}
+.card-title{font-size:19px;font-weight:700;margin-bottom:14px}
+.card,.kpi{background:var(--s1);border-radius:28px;padding:18px;min-width:0}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.kpi{padding:14px 12px;border-radius:20px}
+.kpi.income{background:var(--sc)}.kpi.fixed{background:var(--s2)}.kpi.spent{background:var(--tc);color:var(--ontc)}
+.kpi-label{font-size:12px}.kpi-value{font-weight:800;font-size:clamp(13px,3.8vw,22px);white-space:nowrap}
+.hero{grid-column:1/-1;position:relative;overflow:hidden;background:var(--pc);color:var(--onpc);border-radius:48px 48px 48px 14px;padding:28px 24px}
+.hero::after{content:"";position:absolute;right:-50px;top:-50px;width:170px;height:170px;background:var(--p);opacity:.18;border-radius:42% 58% 38% 62%/55% 40% 60% 45%}
+.hero .kpi-value{font-size:clamp(36px,11vw,64px);letter-spacing:-.04em;line-height:1.15;font-stretch:115%}
+.field{width:100%;font:inherit;color:var(--on);background:var(--s2);border:2px solid transparent;border-radius:16px;padding:13px 14px;min-height:50px}
+.field:focus{border-color:var(--p);outline:0}
+.btn{font:inherit;font-weight:700;border:0;border-radius:99px;padding:13px 20px;background:var(--s2);color:var(--on);cursor:pointer;transition:border-radius .2s,transform .2s}
+.btn:active{border-radius:12px;transform:scale(.95)}
+.btn-primary{background:var(--p);color:var(--onp);padding:17px}.btn-tonal{background:var(--sc)}.btn-danger{background:var(--ec);color:var(--err)}
+td .btn{padding:7px 13px;font-size:13px}
+.toolbar,.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.full,#searchInput{grid-column:1/-1}
+.grid-main{display:grid;gap:14px;align-items:start}
+@media(min-width:800px){.grid-main{grid-template-columns:1.5fr 1fr}}
+table,tbody{display:block;width:100%}thead{display:none}
+tr{display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:center;background:var(--bg);border-radius:8px;padding:14px;margin-bottom:3px}
+tr:first-child{border-radius:22px 22px 8px 8px}tr:last-child{border-radius:8px 8px 22px 22px}tr:only-child{border-radius:22px}
+td:nth-child(1){grid-area:2/1;font-size:12px;color:var(--mut)}
+td:nth-child(2){grid-area:1/1;overflow-wrap:anywhere}
+td:nth-child(3){grid-area:3/1}
+td:nth-child(4){grid-area:1/2;text-align:right;font-weight:800}
+td:nth-child(5){grid-area:2/2/4/3;text-align:right}
+#yearTableBody tr{grid-template-columns:repeat(4,1fr);font-size:12px}
+#yearTableBody td{grid-area:auto;font-size:12px}#yearTableBody td:first-child{grid-column:1/-1;font-size:15px;color:var(--on)}
+td.empty{grid-area:1/1/2/3;text-align:center;padding:14px;font-size:14px}
+.pill{font-size:12px;border-radius:99px;padding:3px 10px;background:var(--s2)}.pill.income{background:var(--pc);color:var(--onpc)}.pill.variable{background:var(--tc);color:var(--ontc)}
+.amount-pos{color:var(--p)}
+.progress-list{display:grid;gap:14px}
+.prog-track{height:14px;background:var(--s2);border-radius:99px;margin-top:6px;overflow:hidden}.prog-fill{height:100%;background:var(--p);border-radius:99px}
+.bars{display:grid;grid-template-columns:repeat(12,1fr);gap:4px}
+.bar-track{height:170px;display:flex;align-items:flex-end;justify-content:center;gap:2px}
+.bar{width:45%;border-radius:99px;background:var(--p);min-height:3px}.bar.exp{background:#e56a2c}
+.bar-label{text-align:center;font-size:10px}
+.dock{position:fixed;left:0;right:0;bottom:calc(14px + env(safe-area-inset-bottom));display:flex;justify-content:center;align-items:center;gap:10px;z-index:5;padding:0 10px}
+.bottom-nav{display:flex;gap:2px;padding:8px;border-radius:99px;background:var(--sc);box-shadow:0 8px 28px #0004}
+.nav-btn{display:flex;align-items:center;gap:6px;border:0;background:none;color:var(--on);font:inherit;font-weight:700;font-size:14px;padding:12px 10px;border-radius:99px;cursor:pointer;transition:.35s cubic-bezier(.3,1.5,.5,1)}
+.nav-btn span:last-child{display:none}
+.nav-btn.active{background:var(--p);color:var(--onp);padding:12px 16px}.nav-btn.active span:last-child{display:inline}.nav-btn.active .material-symbols-rounded{font-variation-settings:"FILL" 1}
+.fab{width:64px;height:64px;flex:none;border:0;border-radius:22px;background:var(--tc);color:var(--ontc);box-shadow:0 8px 28px #0004;cursor:pointer}.fab span{font-size:32px}.fab:active{border-radius:50%}
+.sheet{position:fixed;z-index:20;left:0;right:0;bottom:0;max-width:560px;margin:auto;max-height:90dvh;overflow:auto;border-radius:36px 36px 0 0;padding-bottom:calc(24px + env(safe-area-inset-bottom));transform:translateY(105%);visibility:hidden;transition:.4s cubic-bezier(.3,1.2,.4,1)}
+.sheet.open{transform:none;visibility:visible;box-shadow:0 0 0 100vmax #0007}
+.toast{position:fixed;z-index:30;top:calc(16px + env(safe-area-inset-top));left:50%;translate:-50%;background:var(--on);color:var(--bg);padding:12px 22px;border-radius:99px;opacity:0;pointer-events:none;transition:.25s}.toast.show{opacity:1}
+:focus-visible{outline:3px solid var(--p);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
 </head>
 <body>
   <div class="app">
@@ -310,7 +77,7 @@
       <div class="brand">
         <div class="brand-badge">€</div>
         <div>
-          <h1>Budget Expressive</h1>
+          <h1>Mon budget</h1>
           <div class="subtitle">Suivi mensuel, annuel et charges automatiques</div>
         </div>
       </div>
@@ -361,25 +128,6 @@
 
       <div style="display:grid;gap:16px;">
         <div class="card">
-          <h2 class="card-title" id="txFormTitle">Ajouter une opération</h2>
-          <form id="txForm" class="form-grid">
-            <input id="txEditId" type="hidden" />
-            <input id="txDate" class="field" type="date" required />
-            <select id="txKind" class="field">
-              <option value="variable">Dépense variable</option>
-              <option value="fixed">Charge fixe</option>
-              <option value="recurring">Charge récurrente</option>
-              <option value="income">Revenu</option>
-            </select>
-            <input id="txLabel" class="field full" placeholder="Libellé" required />
-            <input id="txCategory" class="field" placeholder="Catégorie" />
-            <input id="txAmount" class="field" type="number" step="0.01" placeholder="Montant (€)" required />
-            <button class="btn btn-primary full" type="submit" id="txSubmitBtn">Ajouter</button>
-            <button class="btn btn-surface full hidden" type="button" id="txCancelEditBtn">Annuler la modification</button>
-          </form>
-        </div>
-
-        <div class="card">
           <h2 class="card-title">Dépenses par catégorie (mois)</h2>
           <div id="catBreakdown" class="progress-list"></div>
         </div>
@@ -391,7 +139,7 @@
       <div class="card">
         <div class="card-title">
           <span id="yearChartTitle">Revenus vs Dépenses</span>
-          <span class="subtitle">Vert : revenus | Violet : dépenses</span>
+          <span class="subtitle">Vert : revenus, orange : dépenses</span>
         </div>
         <div id="annualBars" class="bars"></div>
       </div>
@@ -466,10 +214,29 @@
     </section>
   </div>
 
-  <div class="bottom-fade"></div>
+  <div class="card sheet" id="sheet">
+          <div class="card-title"><span id="txFormTitle">Ajouter une opération</span><button type="button" class="btn" id="closeSheet">Fermer</button></div>
+          <form id="txForm" class="form-grid">
+            <input id="txEditId" type="hidden" />
+            <input id="txDate" class="field" type="date" required />
+            <select id="txKind" class="field">
+              <option value="variable">Dépense variable</option>
+              <option value="fixed">Charge fixe</option>
+              <option value="recurring">Charge récurrente</option>
+              <option value="income">Revenu</option>
+            </select>
+            <input id="txLabel" class="field full" placeholder="Libellé" required />
+            <input id="txCategory" class="field" placeholder="Catégorie" />
+            <input id="txAmount" class="field" type="number" step="0.01" placeholder="Montant (€)" required />
+            <button class="btn btn-primary full" type="submit" id="txSubmitBtn">Ajouter</button>
+            <button class="btn btn-surface full hidden" type="button" id="txCancelEditBtn">Annuler la modification</button>
+          </form>
+        </div>
+
+        
 
   <!-- BARRE DE NAVIGATION BASSE PILULE BLUR -->
-  <div class="bottom-nav-wrap">
+  <div class="dock">
     <nav class="bottom-nav" aria-label="Navigation principale">
       <button class="nav-btn active" data-view="month">
         <span class="material-symbols-rounded">calendar_month</span>
@@ -488,6 +255,7 @@
         <span>Outils</span>
       </button>
     </nav>
+    <button class="fab" id="fab" aria-label="Ajouter une opération"><span class="material-symbols-rounded">add</span></button>
   </div>
 
   <div id="toast" class="toast"></div>
@@ -510,6 +278,8 @@
       }
     })();
 
+    const esc = s => String(s ?? "").replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+    const sheet = on => document.getElementById("sheet").classList.toggle("open", on);
     const save = () => localStorage.setItem(DB_KEY, JSON.stringify(db));
     const fmt = (n) => `${n.toLocaleString("fr-FR", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} €`;
 
@@ -517,8 +287,9 @@
     const searchInput = document.getElementById("searchInput");
     const filterKind = document.getElementById("filterKind");
     const sortSelect = document.getElementById("sortSelect");
-    monthPicker.value = "2026-12";
-    document.getElementById("txDate").value = "2026-12-25";
+    const today = new Date().toLocaleDateString("sv-SE");
+    monthPicker.value = today.slice(0, 7);
+    document.getElementById("txDate").value = today;
 
     function toast(msg) {
       const el = document.getElementById("toast");
@@ -542,11 +313,10 @@
       const capText = cap > 0 ? `Plafond variable : ${fmt(varM)} / ${fmt(cap)}` : `Épargne mois : ${rate}%`;
 
       document.getElementById("kpiGrid").innerHTML = `
-        <div class="kpi income"><div class="kpi-label">Revenus (${ym})</div><div class="kpi-value">${fmt(incM)}</div><div class="kpi-sub">${mTx.filter(t => t.amount > 0).length} entrée(s)</div></div>
-        <div class="kpi fixed"><div class="kpi-label">Fixes & Récurrentes</div><div class="kpi-value">${fmt(fixRecM)}</div><div class="kpi-sub">Socle mensuel</div></div>
-        <div class="kpi spent"><div class="kpi-label">Total dépenses</div><div class="kpi-value">${fmt(expM)}</div><div class="kpi-sub">Reste à vivre : ${fmt(balM)}</div></div>
-        <div class="kpi"><div class="kpi-label">Solde ${year}</div><div class="kpi-value">${fmt(balY)}</div><div class="kpi-sub">${capText}</div></div>
-      `;
+        <div class="kpi hero"><div>Reste à vivre ce mois</div><div class="kpi-value">${fmt(balM)}</div><div>${capText}</div>${cap > 0 ? `<div class="prog-track"><div class="prog-fill" style="width:${Math.min(100, varM / cap * 100)}%"></div></div>` : ""}<div>Solde ${year} : ${fmt(balY)}</div></div>
+        <div class="kpi income"><div class="kpi-label">Revenus</div><div class="kpi-value">${fmt(incM)}</div></div>
+        <div class="kpi fixed"><div class="kpi-label">Fixes</div><div class="kpi-value">${fmt(fixRecM)}</div></div>
+        <div class="kpi spent"><div class="kpi-label">Dépenses</div><div class="kpi-value">${fmt(expM)}</div></div>`;
     }
 
     function renderMonth(ym) {
@@ -577,7 +347,7 @@
         body.innerHTML = list.map(t => `
           <tr>
             <td>${t.date}</td>
-            <td><strong>${t.label}</strong>${t.category ? `<div class="subtitle">${t.category}</div>` : ""}</td>
+            <td><strong>${esc(t.label)}</strong>${t.category ? `<div class="subtitle">${esc(t.category)}</div>` : ""}</td>
             <td><span class="pill ${t.kind}">${KIND_LABELS[t.kind]}</span></td>
             <td class="${t.amount >= 0 ? "amount-pos" : "amount-neg"}">${fmt(t.amount)}</td>
             <td style="text-align:right;white-space:nowrap;">
@@ -592,6 +362,7 @@
         });
         body.querySelectorAll("[data-del-tx]").forEach(btn => {
           btn.onclick = () => {
+            if (!confirm("Supprimer cette opération ?")) return;
             db.tx = db.tx.filter(t => t.id !== Number(btn.dataset.delTx));
             save(); render();
           };
@@ -614,7 +385,7 @@
           const pct = totalExp > 0 ? Math.round((val / totalExp) * 100) : 0;
           return `
             <div class="prog-row">
-              <div class="prog-head"><span>${cat}</span><span>${fmt(val)} (${pct}%)</span></div>
+              <div class="prog-head"><span>${esc(cat)}</span><span>${fmt(val)} (${pct}%)</span></div>
               <div class="prog-track"><div class="prog-fill" style="width:${pct}%"></div></div>
             </div>
           `;
@@ -634,6 +405,7 @@
       document.getElementById("txFormTitle").textContent = "Modifier l'opération";
       document.getElementById("txSubmitBtn").textContent = "Mettre à jour";
       document.getElementById("txCancelEditBtn").classList.remove("hidden");
+      sheet(true);
     }
 
     function resetTxForm() {
@@ -687,7 +459,7 @@
       body.innerHTML = db.rules.slice().sort((a, b) => a.day - b.day).map(r => `
         <tr>
           <td>Le ${r.day}</td>
-          <td><strong>${r.label}</strong>${r.category ? `<div class="subtitle">${r.category}</div>` : ""}</td>
+          <td><strong>${esc(r.label)}</strong>${r.category ? `<div class="subtitle">${esc(r.category)}</div>` : ""}</td>
           <td><span class="pill ${r.kind}">${KIND_LABELS[r.kind]}</span></td>
           <td class="${r.amount >= 0 ? "amount-pos" : "amount-neg"}">${fmt(r.amount)}</td>
           <td style="text-align:right;"><button class="btn btn-danger" data-del-rule="${r.id}">Suppr.</button></td>
@@ -696,6 +468,7 @@
 
       body.querySelectorAll("[data-del-rule]").forEach(btn => {
         btn.onclick = () => {
+          if (!confirm("Supprimer cette règle ?")) return;
           db.rules = db.rules.filter(r => r.id !== Number(btn.dataset.delRule));
           save(); render();
         };
@@ -709,7 +482,7 @@
     }
 
     function render() {
-      const ym = monthPicker.value || "2026-12";
+      const ym = monthPicker.value || today.slice(0, 7);
       renderKPIs(ym, ym.slice(0, 4));
       renderMonth(ym);
       renderYear(ym.slice(0, 4));
@@ -749,10 +522,12 @@
         db.tx.push({ id: Date.now(), ...payload });
         toast("Ajouté");
       }
-      save(); render(); resetTxForm();
+      save(); render(); resetTxForm(); sheet(false);
     };
 
-    document.getElementById("txCancelEditBtn").onclick = resetTxForm;
+    document.getElementById("txCancelEditBtn").onclick = () => { resetTxForm(); sheet(false); };
+    document.getElementById("closeSheet").onclick = () => { resetTxForm(); sheet(false); };
+    document.getElementById("fab").onclick = () => { resetTxForm(); if (today.startsWith(monthPicker.value)) document.getElementById("txDate").value = today; sheet(true); };
 
     document.getElementById("ruleForm").onsubmit = e => {
       e.preventDefault();
