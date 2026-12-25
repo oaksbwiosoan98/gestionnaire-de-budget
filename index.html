@@ -1,0 +1,841 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Budget Expressive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      /* Material You Expressive - Palette tonale (Indigo / Coral / Mint) */
+      --md-surface: #f7f2fa;
+      --md-surface-container-low: #ffffff;
+      --md-surface-container: #f0eaf6;
+      --md-surface-container-high: #e6def0;
+      --md-surface-container-highest: #dbd0ea;
+      --md-on-surface: #1d192b;
+      --md-on-surface-variant: #49454f;
+
+      --md-primary: #5b3fd6;
+      --md-on-primary: #ffffff;
+      --md-primary-container: #e4ddff;
+      --md-on-primary-container: #190064;
+
+      --md-secondary: #0f766e;
+      --md-secondary-container: #ccf2ee;
+      --md-on-secondary-container: #00201d;
+
+      --md-tertiary: #c2410c;
+      --md-tertiary-container: #ffedd5;
+      --md-on-tertiary-container: #3a0f00;
+
+      --md-error: #ba1a1a;
+      --md-error-container: #ffdad6;
+      --md-on-error-container: #410002;
+
+      --md-outline: rgba(73, 69, 79, 0.22);
+
+      --radius-xl: 28px;
+      --radius-lg: 22px;
+      --radius-md: 16px;
+      --radius-pill: 999px;
+
+      --shadow-soft: 0 8px 28px rgba(29, 25, 43, 0.06);
+      --spring: cubic-bezier(0.2, 0.9, 0.25, 1.15);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --md-surface: #121018;
+        --md-surface-container-low: #1b1824;
+        --md-surface-container: #221e2e;
+        --md-surface-container-high: #2b263a;
+        --md-surface-container-highest: #363049;
+        --md-on-surface: #ece6f0;
+        --md-on-surface-variant: #cac4d0;
+
+        --md-primary: #c9beff;
+        --md-on-primary: #2d009d;
+        --md-primary-container: #4225b8;
+        --md-on-primary-container: #e4ddff;
+
+        --md-secondary: #6ee7dc;
+        --md-secondary-container: #004f49;
+        --md-on-secondary-container: #ccf2ee;
+
+        --md-tertiary: #ffb68e;
+        --md-tertiary-container: #7c2d12;
+        --md-on-tertiary-container: #ffedd5;
+
+        --md-error: #ffb4ab;
+        --md-error-container: #93000a;
+        --md-on-error-container: #ffdad6;
+
+        --md-outline: rgba(202, 196, 208, 0.2);
+        --shadow-soft: 0 10px 30px rgba(0, 0, 0, 0.28);
+      }
+    }
+
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+      background: var(--md-surface);
+      color: var(--md-on-surface);
+      min-height: 100vh;
+      padding: 20px;
+      line-height: 1.4;
+    }
+
+    .app {
+      max-width: 1220px;
+      margin: 0 auto;
+      display: grid;
+      gap: 18px;
+    }
+
+    /* Header Expressive */
+    .topbar {
+      background: var(--md-surface-container-low);
+      border-radius: var(--radius-xl);
+      padding: 20px 24px;
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand-badge {
+      width: 48px;
+      height: 48px;
+      border-radius: 18px;
+      background: var(--md-primary-container);
+      color: var(--md-on-primary-container);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 20px;
+      transform: rotate(-4deg);
+      transition: transform 0.25s var(--spring);
+    }
+    .brand-badge:hover { transform: rotate(0deg) scale(1.06); }
+
+    h1 {
+      margin: 0;
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .subtitle {
+      font-size: 13px;
+      color: var(--md-on-surface-variant);
+      font-weight: 500;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    input, select, button {
+      font: inherit;
+      color: var(--md-on-surface);
+      outline: none;
+    }
+
+    .field {
+      background: var(--md-surface-container);
+      border: 1px solid transparent;
+      border-radius: var(--radius-pill);
+      padding: 10px 16px;
+      font-size: 14px;
+      font-weight: 600;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .field:focus {
+      border-color: var(--md-primary);
+      background: var(--md-surface-container-low);
+    }
+
+    .btn {
+      border: none;
+      border-radius: var(--radius-pill);
+      padding: 10px 18px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: transform 0.18s var(--spring), filter 0.18s, background 0.18s;
+    }
+    .btn:active { transform: scale(0.96); }
+    .btn-primary {
+      background: var(--md-primary);
+      color: var(--md-on-primary);
+    }
+    .btn-tonal {
+      background: var(--md-primary-container);
+      color: var(--md-on-primary-container);
+    }
+    .btn-surface {
+      background: var(--md-surface-container-high);
+      color: var(--md-on-surface);
+    }
+    .btn-danger {
+      background: var(--md-error-container);
+      color: var(--md-on-error-container);
+      padding: 6px 12px;
+      font-size: 12px;
+    }
+
+    /* Segmented Tabs */
+    .tabs {
+      display: inline-flex;
+      background: var(--md-surface-container);
+      padding: 6px;
+      border-radius: var(--radius-pill);
+      gap: 4px;
+      width: fit-content;
+    }
+    .tab {
+      border: none;
+      background: transparent;
+      padding: 9px 18px;
+      border-radius: var(--radius-pill);
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--md-on-surface-variant);
+      cursor: pointer;
+      transition: background 0.22s, color 0.22s;
+    }
+    .tab.active {
+      background: var(--md-primary);
+      color: var(--md-on-primary);
+    }
+
+    /* KPI Bento Grid */
+    .kpis {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .kpi {
+      border-radius: var(--radius-xl);
+      padding: 20px;
+      background: var(--md-surface-container-low);
+      box-shadow: var(--shadow-soft);
+      display: grid;
+      gap: 6px;
+      transition: transform 0.22s var(--spring);
+    }
+    .kpi:hover { transform: translateY(-2px); }
+    .kpi.income { background: var(--md-secondary-container); color: var(--md-on-secondary-container); }
+    .kpi.fixed { background: var(--md-primary-container); color: var(--md-on-primary-container); }
+    .kpi.spent { background: var(--md-tertiary-container); color: var(--md-on-tertiary-container); }
+    .kpi-label { font-size: 13px; font-weight: 700; opacity: 0.82; }
+    .kpi-value { font-size: 28px; font-weight: 800; letter-spacing: -0.03em; }
+    .kpi-sub { font-size: 12px; font-weight: 600; opacity: 0.78; }
+
+    /* Cards / Panels */
+    .grid-main {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 18px;
+      align-items: start;
+    }
+    .card {
+      background: var(--md-surface-container-low);
+      border-radius: var(--radius-xl);
+      padding: 22px;
+      box-shadow: var(--shadow-soft);
+    }
+    .card-title {
+      margin: 0 0 14px;
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* Form */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .form-grid .full { grid-column: 1 / -1; }
+    .form-grid .field { width: 100%; border-radius: var(--radius-md); }
+
+    /* Pills & Table */
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .pill.income { background: var(--md-secondary-container); color: var(--md-on-secondary-container); }
+    .pill.fixed { background: var(--md-primary-container); color: var(--md-on-primary-container); }
+    .pill.recurring { background: var(--md-surface-container-highest); color: var(--md-on-surface); }
+    .pill.variable { background: var(--md-tertiary-container); color: var(--md-on-tertiary-container); }
+
+    .table-wrap { overflow-x: auto; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+    th {
+      text-align: left;
+      padding: 10px 8px;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--md-on-surface-variant);
+      border-bottom: 1px solid var(--md-outline);
+    }
+    td {
+      padding: 12px 8px;
+      border-bottom: 1px solid var(--md-outline);
+      vertical-align: middle;
+    }
+    tr:last-child td { border-bottom: none; }
+    .amount-pos { color: var(--md-secondary); font-weight: 800; }
+    .amount-neg { color: var(--md-on-surface); font-weight: 800; }
+
+    /* Annual Bar Chart */
+    .bars {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 8px;
+      align-items: end;
+      height: 190px;
+      padding: 14px 4px 4px;
+    }
+    .bar-col {
+      display: grid;
+      grid-template-rows: 1fr auto;
+      gap: 6px;
+      height: 100%;
+      align-items: end;
+      text-align: center;
+    }
+    .bar-track {
+      height: 100%;
+      display: flex;
+      align-items: end;
+      justify-content: center;
+      gap: 3px;
+    }
+    .bar {
+      width: 44%;
+      min-height: 4px;
+      border-radius: 8px 8px 4px 4px;
+      transition: height 0.3s var(--spring);
+    }
+    .bar.inc { background: var(--md-secondary); }
+    .bar.exp { background: var(--md-primary); }
+    .bar-label { font-size: 11px; font-weight: 700; color: var(--md-on-surface-variant); }
+
+    .hidden { display: none !important; }
+    .empty {
+      text-align: center;
+      padding: 24px;
+      color: var(--md-on-surface-variant);
+      font-weight: 600;
+    }
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--md-on-surface);
+      color: var(--md-surface);
+      padding: 12px 18px;
+      border-radius: var(--radius-pill);
+      font-weight: 700;
+      font-size: 13px;
+      box-shadow: var(--shadow-soft);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: opacity 0.2s, transform 0.2s;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 960px) {
+      .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-main { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 560px) {
+      body { padding: 12px; }
+      .kpis { grid-template-columns: 1fr; }
+      .form-grid { grid-template-columns: 1fr; }
+      .topbar { padding: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-badge">€</div>
+        <div>
+          <h1>Budget Expressive</h1>
+          <div class="subtitle">Suivi mensuel, annuel, charges fixes et récurrentes</div>
+        </div>
+      </div>
+
+      <div class="controls">
+        <input id="monthPicker" class="field" type="month" />
+        <button id="genRecurringBtn" class="btn btn-tonal">Générer le mois</button>
+        <button id="exportJsonBtn" class="btn btn-surface">Export JSON</button>
+        <button id="exportCsvBtn" class="btn btn-surface">CSV</button>
+        <label class="btn btn-surface" style="cursor:pointer;">
+          Import JSON
+          <input id="importJsonInput" type="file" accept=".json" hidden />
+        </label>
+      </div>
+    </header>
+
+    <nav class="tabs" aria-label="Vues">
+      <button class="tab active" data-view="month">Mois</button>
+      <button class="tab" data-view="year">Année & Global</button>
+      <button class="tab" data-view="rules">Charges fixes & récurrentes</button>
+    </nav>
+
+    <section class="kpis" id="kpiGrid"></section>
+
+    <!-- VUE MOIS -->
+    <section id="view-month" class="grid-main">
+      <div class="card">
+        <div class="card-title">
+          <span>Opérations du mois</span>
+          <select id="filterKind" class="field" style="padding:6px 12px;font-size:13px;">
+            <option value="all">Tout afficher</option>
+            <option value="income">Revenus</option>
+            <option value="fixed">Fixes</option>
+            <option value="recurring">Récurrentes</option>
+            <option value="variable">Variables</option>
+          </select>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Libellé</th>
+                <th>Type</th>
+                <th>Montant</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="txBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title">Ajouter une opération</h2>
+        <form id="txForm" class="form-grid">
+          <input id="txDate" class="field" type="date" required />
+          <select id="txKind" class="field">
+            <option value="variable">Dépense variable</option>
+            <option value="fixed">Charge fixe</option>
+            <option value="recurring">Charge récurrente</option>
+            <option value="income">Revenu</option>
+          </select>
+          <input id="txLabel" class="field full" placeholder="Ex : Courses, Loyer, Salaire" required />
+          <input id="txCategory" class="field" placeholder="Catégorie (ex : Logement)" />
+          <input id="txAmount" class="field" type="number" step="0.01" placeholder="Montant (€)" required />
+          <button class="btn btn-primary full" type="submit" style="justify-content:center;">Ajouter</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- VUE ANNEE & GLOBAL -->
+    <section id="view-year" class="hidden" style="display:grid;gap:18px;">
+      <div class="card">
+        <div class="card-title">
+          <span id="yearChartTitle">Revenus vs Dépenses</span>
+          <span class="subtitle">Vert : revenus | Violet : dépenses</span>
+        </div>
+        <div id="annualBars" class="bars"></div>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title">Récapitulatif par mois</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Mois</th>
+                <th>Revenus</th>
+                <th>Fixes + Récurrentes</th>
+                <th>Variables</th>
+                <th>Solde</th>
+              </tr>
+            </thead>
+            <tbody id="yearTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- VUE REGLES -->
+    <section id="view-rules" class="grid-main hidden">
+      <div class="card">
+        <h2 class="card-title">Modèles automatiques (fixes et récurrentes)</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Jour</th>
+                <th>Libellé</th>
+                <th>Type</th>
+                <th>Montant</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="rulesBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title">Nouvelle règle mensuelle</h2>
+        <form id="ruleForm" class="form-grid">
+          <input id="ruleDay" class="field" type="number" min="1" max="28" value="5" required />
+          <select id="ruleKind" class="field">
+            <option value="fixed">Charge fixe</option>
+            <option value="recurring">Charge récurrente</option>
+            <option value="income">Revenu fixe</option>
+          </select>
+          <input id="ruleLabel" class="field full" placeholder="Ex : Loyer, Assurance, Abonnement" required />
+          <input id="ruleCategory" class="field" placeholder="Catégorie" />
+          <input id="ruleAmount" class="field" type="number" step="0.01" placeholder="Montant (€)" required />
+          <button class="btn btn-primary full" type="submit" style="justify-content:center;">Enregistrer la règle</button>
+        </form>
+      </div>
+    </section>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const DB_KEY = "budget_expressive_db_v1";
+    const MONTHS_FR = ["Jan", "Fév", "Mar", "Avr", "Mai", "Juin", "Juil", "Août", "Sep", "Oct", "Nov", "Déc"];
+    const KIND_LABELS = {
+      income: "Revenu",
+      fixed: "Fixe",
+      recurring: "Récurrente",
+      variable: "Variable"
+    };
+
+    const seed = () => {
+      const now = new Date();
+      const ym = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}`;
+      return {
+        rules: [
+          { id: 1, day: 1, label: "Salaire", category: "Travail", kind: "income", amount: 2100 },
+          { id: 2, day: 5, label: "Loyer", category: "Logement", kind: "fixed", amount: -900 },
+          { id: 3, day: 10, label: "Assurance", category: "Auto", kind: "fixed", amount: -75 },
+          { id: 4, day: 15, label: "Téléphone & Internet", category: "Abonnements", kind: "recurring", amount: -45 }
+        ],
+        tx: [
+          { id: 101, date: `${ym}-01`, label: "Salaire", category: "Travail", kind: "income", amount: 2100 },
+          { id: 102, date: `${ym}-05`, label: "Loyer", category: "Logement", kind: "fixed", amount: -900 },
+          { id: 103, date: `${ym}-10`, label: "Assurance", category: "Auto", kind: "fixed", amount: -75 },
+          { id: 104, date: `${ym}-15`, label: "Téléphone & Internet", category: "Abonnements", kind: "recurring", amount: -45 },
+          { id: 105, date: `${ym}-16`, label: "Courses", category: "Alimentation", kind: "variable", amount: -160 }
+        ]
+      };
+    };
+
+    let db = (() => {
+      try {
+        return JSON.parse(localStorage.getItem(DB_KEY)) || seed();
+      } catch {
+        return seed();
+      }
+    })();
+
+    const save = () => localStorage.setItem(DB_KEY, JSON.stringify(db));
+    const fmt = (n) => `${n.toLocaleString("fr-FR", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} €`;
+
+    const monthPicker = document.getElementById("monthPicker");
+    const filterKind = document.getElementById("filterKind");
+    const now = new Date();
+    monthPicker.value = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}`;
+    document.getElementById("txDate").value = `${monthPicker.value}-${String(now.getDate()).padStart(2, "0")}`;
+
+    function toast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      setTimeout(() => el.classList.remove("show"), 2000);
+    }
+
+    function renderKPIs(ym, year) {
+      const mTx = db.tx.filter(t => t.date.startsWith(ym));
+      const yTx = db.tx.filter(t => t.date.startsWith(year));
+
+      const incM = mTx.filter(t => t.amount > 0).reduce((a, b) => a + b.amount, 0);
+      const fixRecM = Math.abs(mTx.filter(t => t.kind === "fixed" || t.kind === "recurring").reduce((a, b) => a + b.amount, 0));
+      const expM = Math.abs(mTx.filter(t => t.amount < 0).reduce((a, b) => a + b.amount, 0));
+      const balM = incM - expM;
+      const balY = yTx.reduce((a, b) => a + b.amount, 0);
+      const rate = incM > 0 ? Math.round((balM / incM) * 100) : 0;
+
+      document.getElementById("kpiGrid").innerHTML = `
+        <div class="kpi income">
+          <div class="kpi-label">Revenus (${ym})</div>
+          <div class="kpi-value">${fmt(incM)}</div>
+          <div class="kpi-sub">${mTx.filter(t => t.amount > 0).length} entrée(s)</div>
+        </div>
+        <div class="kpi fixed">
+          <div class="kpi-label">Fixes & Récurrentes</div>
+          <div class="kpi-value">${fmt(fixRecM)}</div>
+          <div class="kpi-sub">Socle mensuel engagé</div>
+        </div>
+        <div class="kpi spent">
+          <div class="kpi-label">Total dépenses</div>
+          <div class="kpi-value">${fmt(expM)}</div>
+          <div class="kpi-sub">Reste à vivre : ${fmt(balM)}</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Solde ${year}</div>
+          <div class="kpi-value">${fmt(balY)}</div>
+          <div class="kpi-sub">Taux d'épargne du mois : ${rate}%</div>
+        </div>
+      `;
+    }
+
+    function renderMonth(ym) {
+      const kind = filterKind.value;
+      const list = db.tx
+        .filter(t => t.date.startsWith(ym) && (kind === "all" || t.kind === kind))
+        .sort((a, b) => b.date.localeCompare(a.date));
+
+      const body = document.getElementById("txBody");
+      if (!list.length) {
+        body.innerHTML = `<tr><td colspan="5" class="empty">Aucune opération pour ce mois.</td></tr>`;
+        return;
+      }
+
+      body.innerHTML = list.map(t => `
+        <tr>
+          <td>${t.date}</td>
+          <td><strong>${t.label}</strong>${t.category ? `<div class="subtitle">${t.category}</div>` : ""}</td>
+          <td><span class="pill ${t.kind}">${KIND_LABELS[t.kind]}</span></td>
+          <td class="${t.amount >= 0 ? "amount-pos" : "amount-neg"}">${fmt(t.amount)}</td>
+          <td style="text-align:right;"><button class="btn btn-danger" data-del-tx="${t.id}">Suppr.</button></td>
+        </tr>
+      `).join("");
+
+      body.querySelectorAll("[data-del-tx]").forEach(btn => {
+        btn.onclick = () => {
+          const id = Number(btn.dataset.delTx);
+          db.tx = db.tx.filter(t => t.id !== id);
+          save(); render();
+        };
+      });
+    }
+
+    function renderYear(year) {
+      document.getElementById("yearChartTitle").textContent = `Revenus vs Dépenses (${year})`;
+      const stats = Array.from({ length: 12 }, (_, i) => {
+        const m = String(i + 1).padStart(2, "0");
+        const ym = `${year}-${m}`;
+        const list = db.tx.filter(t => t.date.startsWith(ym));
+        const inc = list.filter(t => t.amount > 0).reduce((a, b) => a + b.amount, 0);
+        const fixRec = Math.abs(list.filter(t => t.kind === "fixed" || t.kind === "recurring").reduce((a, b) => a + b.amount, 0));
+        const vari = Math.abs(list.filter(t => t.kind === "variable").reduce((a, b) => a + b.amount, 0));
+        const exp = fixRec + vari;
+        return { ym, label: MONTHS_FR[i], inc, fixRec, vari, exp, bal: inc - exp };
+      });
+
+      const maxVal = Math.max(100, ...stats.map(s => Math.max(s.inc, s.exp)));
+      document.getElementById("annualBars").innerHTML = stats.map(s => `
+        <div class="bar-col" title="${s.label} : +${fmt(s.inc)} / -${fmt(s.exp)}">
+          <div class="bar-track">
+            <div class="bar inc" style="height:${Math.round((s.inc / maxVal) * 100)}%"></div>
+            <div class="bar exp" style="height:${Math.round((s.exp / maxVal) * 100)}%"></div>
+          </div>
+          <div class="bar-label">${s.label}</div>
+        </div>
+      `).join("");
+
+      document.getElementById("yearTableBody").innerHTML = stats.map(s => `
+        <tr>
+          <td><strong>${s.label} ${year}</strong></td>
+          <td class="amount-pos">${fmt(s.inc)}</td>
+          <td>${fmt(s.fixRec)}</td>
+          <td>${fmt(s.vari)}</td>
+          <td class="${s.bal >= 0 ? "amount-pos" : "amount-neg"}">${fmt(s.bal)}</td>
+        </tr>
+      `).join("");
+    }
+
+    function renderRules() {
+      const body = document.getElementById("rulesBody");
+      if (!db.rules.length) {
+        body.innerHTML = `<tr><td colspan="5" class="empty">Aucune règle enregistrée.</td></tr>`;
+        return;
+      }
+      body.innerHTML = db.rules
+        .slice()
+        .sort((a, b) => a.day - b.day)
+        .map(r => `
+          <tr>
+            <td>Le ${r.day}</td>
+            <td><strong>${r.label}</strong>${r.category ? `<div class="subtitle">${r.category}</div>` : ""}</td>
+            <td><span class="pill ${r.kind}">${KIND_LABELS[r.kind]}</span></td>
+            <td class="${r.amount >= 0 ? "amount-pos" : "amount-neg"}">${fmt(r.amount)}</td>
+            <td style="text-align:right;"><button class="btn btn-danger" data-del-rule="${r.id}">Suppr.</button></td>
+          </tr>
+        `).join("");
+
+      body.querySelectorAll("[data-del-rule]").forEach(btn => {
+        btn.onclick = () => {
+          const id = Number(btn.dataset.delRule);
+          db.rules = db.rules.filter(r => r.id !== id);
+          save(); render();
+        };
+      });
+    }
+
+    function render() {
+      const ym = monthPicker.value;
+      const year = ym.slice(0, 4);
+      renderKPIs(ym, year);
+      renderMonth(ym);
+      renderYear(year);
+      renderRules();
+    }
+
+    // Tabs
+    document.querySelectorAll(".tab").forEach(tab => {
+      tab.onclick = () => {
+        document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+        tab.classList.add("active");
+        const view = tab.dataset.view;
+        ["month", "year", "rules"].forEach(v => {
+          document.getElementById(`view-${v}`).classList.toggle("hidden", v !== view);
+        });
+      };
+    });
+
+    // Forms
+    document.getElementById("txForm").onsubmit = e => {
+      e.preventDefault();
+      const kind = document.getElementById("txKind").value;
+      let amount = parseFloat(document.getElementById("txAmount").value);
+      amount = kind === "income" ? Math.abs(amount) : -Math.abs(amount);
+      db.tx.push({
+        id: Date.now(),
+        date: document.getElementById("txDate").value,
+        label: document.getElementById("txLabel").value.trim(),
+        category: document.getElementById("txCategory").value.trim(),
+        kind,
+        amount
+      });
+      save(); render();
+      e.target.reset();
+      document.getElementById("txDate").value = `${monthPicker.value}-01`;
+      toast("Opération ajoutée");
+    };
+
+    document.getElementById("ruleForm").onsubmit = e => {
+      e.preventDefault();
+      const kind = document.getElementById("ruleKind").value;
+      let amount = parseFloat(document.getElementById("ruleAmount").value);
+      amount = kind === "income" ? Math.abs(amount) : -Math.abs(amount);
+      db.rules.push({
+        id: Date.now(),
+        day: Math.min(28, Math.max(1, parseInt(document.getElementById("ruleDay").value, 10) || 1)),
+        label: document.getElementById("ruleLabel").value.trim(),
+        category: document.getElementById("ruleCategory").value.trim(),
+        kind,
+        amount
+      });
+      save(); render();
+      e.target.reset();
+      toast("Règle ajoutée");
+    };
+
+    document.getElementById("genRecurringBtn").onclick = () => {
+      const ym = monthPicker.value;
+      let added = 0;
+      db.rules.forEach(r => {
+        const d = `${ym}-${String(r.day).padStart(2, "0")}`;
+        const exists = db.tx.some(t => t.date === d && t.label === r.label && t.kind === r.kind);
+        if (!exists) {
+          db.tx.push({ id: Date.now() + added, date: d, label: r.label, category: r.category, kind: r.kind, amount: r.amount });
+          added++;
+        }
+      });
+      save(); render();
+      toast(added ? `${added} ligne(s) générée(s)` : "Déjà à jour pour ce mois");
+    };
+
+    document.getElementById("exportJsonBtn").onclick = () => {
+      const blob = new Blob([JSON.stringify(db, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `budget-backup-${monthPicker.value}.json`;
+      a.click();
+    };
+
+    document.getElementById("exportCsvBtn").onclick = () => {
+      const rows = [["Date", "Libellé", "Catégorie", "Type", "Montant"]];
+      db.tx.forEach(t => rows.push([t.date, `"${t.label.replace(/"/g, '""')}"`, `"${(t.category || "").replace(/"/g, '""')}"`, t.kind, t.amount]));
+      const blob = new Blob([rows.map(r => r.join(";")).join("\n")], { type: "text/csv;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `budget-${monthPicker.value}.csv`;
+      a.click();
+    };
+
+    document.getElementById("importJsonInput").onchange = e => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          if (Array.isArray(parsed.tx) && Array.isArray(parsed.rules)) {
+            db = parsed;
+            save(); render();
+            toast("Sauvegarde importée");
+          }
+        } catch {
+          toast("Fichier JSON invalide");
+        }
+      };
+      reader.readAsText(file);
+    };
+
+    monthPicker.onchange = render;
+    filterKind.onchange = render;
+    render();
+  </script>
+</body>
+</html>
